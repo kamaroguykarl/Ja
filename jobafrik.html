@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobAfrik — Trouve ton job, vends ton talent</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --vert:    #0F6E56;
+  --vert2:   #1D9E75;
+  --vert-cl: #E1F5EE;
+  --or:      #F5A623;
+  --or-cl:   #FEF3DC;
+  --noir:    #0D1B13;
+  --gris:    #6B7B74;
+  --gris-cl: #F2F5F3;
+  --blanc:   #FAFCFB;
+  --rouge:   #E8453C;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--blanc);
+  color: var(--noir);
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--noir);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 1.3rem;
+  color: #fff; letter-spacing: -0.5px;
+}
+.nav-logo span { color: var(--or); }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  color: rgba(255,255,255,0.6); text-decoration: none;
+  font-size: 0.88rem; font-weight: 500;
+  transition: color .2s;
+}
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.nav-links a.active { color: var(--or); }
+.nav-cta { display: flex; gap: 0.75rem; align-items: center; }
+.btn-outline {
+  border: 1px solid rgba(255,255,255,0.25); background: transparent;
+  color: #fff; padding: 0.45rem 1.1rem; border-radius: 6px;
+  font-size: 0.85rem; cursor: pointer; transition: all .2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.08); }
+.btn-primary {
+  background: var(--or); border: none; color: var(--noir);
+  padding: 0.45rem 1.1rem; border-radius: 6px;
+  font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  transition: all .2s; font-family: 'DM Sans', sans-serif;
+}
+.btn-primary:hover { background: #e09610; }
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--noir);
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(29,158,117,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(245,166,35,0.12); border: 1px solid rgba(245,166,35,0.3);
+  color: var(--or); font-size: 0.8rem; font-weight: 500;
+  padding: 0.35rem 1rem; border-radius: 999px; margin-bottom: 1.5rem;
+}
+.hero-badge::before { content: '●'; font-size: 0.5rem; }
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800; color: #fff;
+  line-height: 1.1; letter-spacing: -1px;
+  margin-bottom: 1rem; position: relative;
+}
+.hero h1 em { color: var(--vert2); font-style: normal; }
+.hero p {
+  color: rgba(255,255,255,0.55); font-size: 1.05rem;
+  max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.7;
+}
+
+/* ── SEARCH BOX ── */
+.search-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px; padding: 1.2rem;
+  max-width: 680px; margin: 0 auto 1.5rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.search-row { display: flex; gap: 0.7rem; }
+.search-field {
+  flex: 1; display: flex; align-items: center; gap: 0.6rem;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 9px; padding: 0 1rem;
+}
+.search-field input {
+  background: transparent; border: none; outline: none;
+  color: #fff; font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; width: 100%; padding: 0.75rem 0;
+}
+.search-field input::placeholder { color: rgba(255,255,255,0.3); }
+.search-icon { color: rgba(255,255,255,0.35); font-size: 1rem; }
+.search-select {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 9px; padding: 0.75rem 1rem;
+  color: rgba(255,255,255,0.6); font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; outline: none; min-width: 160px;
+}
+.search-select option { background: #1a2e24; }
+.btn-search {
+  background: var(--vert); border: none; color: #fff;
+  padding: 0.75rem 1.8rem; border-radius: 9px;
+  font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  transition: background .2s; font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+.btn-search:hover { background: var(--vert2); }
+
+.hero-tags { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+.hero-tag {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.5); font-size: 0.78rem; padding: 0.3rem 0.8rem;
+  border-radius: 999px; cursor: pointer; transition: all .2s;
+}
+.hero-tag:hover { color: #fff; border-color: rgba(255,255,255,0.25); }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--vert);
+  display: flex; justify-content: center; gap: 0;
+}
+.stat-item {
+  padding: 1.2rem 3rem; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Syne', sans-serif; font-size: 1.6rem;
+  font-weight: 700; color: #fff;
+}
+.stat-lbl { font-size: 0.78rem; color: rgba(255,255,255,0.65); margin-top: 2px; }
+
+/* ── SECTION JOBS ── */
+.section { padding: 3rem 2rem; max-width: 1100px; margin: 0 auto; }
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.section-title {
+  font-family: 'Syne', sans-serif; font-size: 1.4rem;
+  font-weight: 700; color: var(--noir);
+}
+.section-link {
+  color: var(--vert); font-size: 0.85rem; text-decoration: none;
+  font-weight: 500; cursor: pointer;
+}
+
+/* ── FILTRES ── */
+.filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.filter-btn {
+  background: var(--gris-cl); border: 1.5px solid transparent;
+  color: var(--noir); padding: 0.4rem 1rem;
+  border-radius: 999px; font-size: 0.82rem;
+  cursor: pointer; transition: all .15s;
+  font-family: 'DM Sans', sans-serif; font-weight: 500;
+}
+.filter-btn:hover { border-color: var(--vert); color: var(--vert); }
+.filter-btn.active {
+  background: var(--vert-cl); border-color: var(--vert); color: var(--vert);
+}
+
+/* ── JOB CARDS ── */
+.jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+
+.job-card {
+  background: #fff; border: 1px solid #E8EFEB;
+  border-radius: 12px; padding: 1.2rem;
+  transition: all .2s; cursor: pointer; position: relative;
+  overflow: hidden;
+}
+.job-card:hover { border-color: var(--vert); box-shadow: 0 4px 20px rgba(15,110,86,0.1); transform: translateY(-2px); }
+.job-card.featured::before {
+  content: 'En vedette';
+  position: absolute; top: 0; right: 1rem;
+  background: var(--or); color: var(--noir);
+  font-size: 0.7rem; font-weight: 700;
+  padding: 0.2rem 0.6rem; border-radius: 0 0 6px 6px;
+}
+.card-top { display: flex; align-items: flex-start; gap: 0.9rem; margin-bottom: 0.9rem; }
+.company-logo {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0; font-weight: 700;
+  font-family: 'Syne', sans-serif;
+}
+.card-info { flex: 1; min-width: 0; }
+.card-title { font-weight: 600; font-size: 0.97rem; margin-bottom: 0.2rem; }
+.card-company { font-size: 0.83rem; color: var(--gris); }
+.card-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+.tag {
+  padding: 0.2rem 0.65rem; border-radius: 5px;
+  font-size: 0.75rem; font-weight: 500;
+}
+.tag-type { background: var(--vert-cl); color: var(--vert); }
+.tag-sector { background: var(--or-cl); color: #8B5E0A; }
+.tag-loc { background: var(--gris-cl); color: var(--gris); }
+.card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 0.8rem; border-top: 1px solid #F0F4F2;
+}
+.card-salary { font-weight: 600; font-size: 0.9rem; color: var(--vert); }
+.card-date { font-size: 0.75rem; color: var(--gris); }
+.btn-postuler {
+  background: var(--vert); border: none; color: #fff;
+  padding: 0.4rem 1rem; border-radius: 6px;
+  font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  transition: background .15s; font-family: 'DM Sans', sans-serif;
+}
+.btn-postuler:hover { background: var(--vert2); }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center; padding: 4rem 2rem; color: var(--gris);
+  grid-column: 1 / -1;
+}
+.empty-state .big-icon { font-size: 3rem; margin-bottom: 1rem; }
+.empty-state p { font-size: 0.95rem; }
+
+/* ── PAGE PUBLIER ── */
+.publish-page { max-width: 700px; margin: 0 auto; padding: 2.5rem 2rem; }
+.publish-header { margin-bottom: 2rem; }
+.publish-header h2 {
+  font-family: 'Syne', sans-serif; font-size: 1.8rem;
+  font-weight: 800; margin-bottom: 0.4rem;
+}
+.publish-header p { color: var(--gris); font-size: 0.92rem; }
+
+.form-card {
+  background: #fff; border: 1px solid #E8EFEB;
+  border-radius: 14px; padding: 2rem;
+}
+.form-section-title {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+  color: var(--vert); margin: 1.5rem 0 1rem;
+  padding-bottom: 0.5rem; border-bottom: 1px solid #E8EFEB;
+}
+.form-section-title:first-child { margin-top: 0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1rem; }
+.form-label {
+  display: block; font-size: 0.83rem; font-weight: 500;
+  color: var(--noir); margin-bottom: 0.4rem;
+}
+.form-label .req { color: var(--rouge); margin-left: 2px; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 0.7rem 0.9rem;
+  border: 1px solid #D5E0DA; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  color: var(--noir); background: #fff; outline: none;
+  transition: border-color .2s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--vert); box-shadow: 0 0 0 3px rgba(15,110,86,0.08);
+}
+.form-textarea { resize: vertical; min-height: 120px; }
+.form-hint { font-size: 0.76rem; color: var(--gris); margin-top: 0.3rem; }
+
+.radio-group { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.radio-card {
+  flex: 1; min-width: 100px;
+  border: 1.5px solid #D5E0DA; border-radius: 9px;
+  padding: 0.7rem 1rem; cursor: pointer; transition: all .15s;
+  text-align: center;
+}
+.radio-card:hover { border-color: var(--vert); }
+.radio-card.selected { border-color: var(--vert); background: var(--vert-cl); }
+.radio-card .rc-label { font-size: 0.85rem; font-weight: 500; }
+.radio-card .rc-sub { font-size: 0.72rem; color: var(--gris); margin-top: 2px; }
+.radio-card input { display: none; }
+
+.form-actions {
+  display: flex; justify-content: flex-end; gap: 0.75rem;
+  margin-top: 1.5rem; padding-top: 1.5rem;
+  border-top: 1px solid #E8EFEB;
+}
+.btn-ghost {
+  background: transparent; border: 1px solid #D5E0DA;
+  color: var(--gris); padding: 0.65rem 1.4rem;
+  border-radius: 8px; font-size: 0.9rem; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-submit {
+  background: var(--vert); border: none; color: #fff;
+  padding: 0.65rem 1.8rem; border-radius: 8px;
+  font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: background .2s;
+}
+.btn-submit:hover { background: var(--vert2); }
+
+/* ── MODAL POSTULER ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.55); z-index: 200;
+  align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: #fff; border-radius: 16px;
+  width: 100%; max-width: 520px; padding: 2rem;
+  position: relative; max-height: 90vh; overflow-y: auto;
+}
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: var(--gris-cl); border: none;
+  width: 32px; height: 32px; border-radius: 50%;
+  cursor: pointer; font-size: 1rem; color: var(--gris);
+}
+.modal h3 {
+  font-family: 'Syne', sans-serif; font-size: 1.3rem;
+  font-weight: 700; margin-bottom: 0.3rem;
+}
+.modal-job-info {
+  display: flex; gap: 0.5rem; align-items: center;
+  margin-bottom: 1.5rem; padding-bottom: 1.2rem;
+  border-bottom: 1px solid #F0F4F2;
+}
+
+/* ── SUCCESS ── */
+.success-banner {
+  display: none; background: var(--vert-cl); border: 1px solid var(--vert);
+  color: var(--vert); padding: 1rem 1.2rem; border-radius: 10px;
+  margin-bottom: 1rem; font-weight: 500; font-size: 0.9rem;
+  align-items: center; gap: 0.6rem;
+}
+.success-banner.show { display: flex; }
+
+/* ── PROFIL MINI ── */
+.profile-section {
+  background: var(--gris-cl); border-radius: 12px;
+  padding: 1.2rem; margin-bottom: 1rem;
+}
+.profile-section p { font-size: 0.83rem; color: var(--gris); margin-bottom: 0.8rem; }
+
+/* ── SERVICES SECTION ── */
+.services-section {
+  background: var(--noir); padding: 3.5rem 2rem; margin-top: 1rem;
+}
+.services-inner { max-width: 1100px; margin: 0 auto; }
+.services-inner .section-title { color: #fff; }
+.services-inner .section-link { color: var(--or); }
+
+.service-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.service-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; padding: 1.2rem;
+  transition: all .2s; cursor: pointer;
+}
+.service-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(29,158,117,0.5);
+}
+.sc-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+.sc-name { font-weight: 600; color: #fff; font-size: 0.95rem; margin-bottom: 0.25rem; }
+.sc-count { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+.sc-price { font-size: 0.85rem; color: var(--or); font-weight: 600; margin-top: 0.5rem; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  background: var(--noir); color: #fff;
+  padding: 0.9rem 1.4rem; border-radius: 10px;
+  font-size: 0.88rem; border-left: 3px solid var(--vert2);
+  transform: translateY(120%); transition: transform .3s;
+  max-width: 320px;
+}
+.toast.show { transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .search-row { flex-direction: column; }
+  .form-row { grid-template-columns: 1fr; }
+  .stat-item { padding: 1rem 1.5rem; }
+  .stats-bar { flex-wrap: wrap; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Job<span>Afrik</span></div>
+  <div class="nav-links">
+    <a href="#" class="active" onclick="showPage('accueil')">Offres d'emploi</a>
+    <a href="#" onclick="showPage('services')">Services & talents</a>
+    <a href="#" onclick="showPage('publier')">Publier une offre</a>
+  </div>
+  <div class="nav-cta">
+    <button class="btn-outline" onclick="showModal('loginModal')">Se connecter</button>
+    <button class="btn-primary" onclick="showPage('publier')">Poster une offre</button>
+  </div>
+</nav>
+
+<!-- PAGE ACCUEIL -->
+<div id="page-accueil" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Nouveau — La plateforme emploi africaine</div>
+    <h1>Trouve ton prochain job<br>en <em>Afrique francophone</em></h1>
+    <p>Des milliers d'offres d'emploi, de missions et d'opportunités. Pour les chercheurs d'emploi comme pour les artisans et commerçants.</p>
+
+    <div class="search-box">
+      <div class="search-row">
+        <div class="search-field" style="flex:2">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchKeyword" placeholder="Poste, compétence, entreprise..." oninput="filterJobs()">
+        </div>
+        <div class="search-field" style="flex:1.2">
+          <span class="search-icon">📍</span>
+          <input type="text" id="searchCity" placeholder="Ville, pays..." oninput="filterJobs()">
+        </div>
+        <select class="search-select" id="searchSector" onchange="filterJobs()">
+          <option value="">Tous secteurs</option>
+          <option>Tech & Digital</option>
+          <option>Commerce</option>
+          <option>Éducation</option>
+          <option>Santé</option>
+          <option>BTP & Artisanat</option>
+          <option>Transport</option>
+          <option>Finance</option>
+          <option>Agriculture</option>
+        </select>
+      </div>
+      <div class="search-row" style="justify-content:flex-end">
+        <button class="btn-search" onclick="filterJobs()">Rechercher les offres →</button>
+      </div>
+    </div>
+
+    <div class="hero-tags">
+      <span class="hero-tag" onclick="quickSearch('Développeur')">Développeur</span>
+      <span class="hero-tag" onclick="quickSearch('Comptable')">Comptable</span>
+      <span class="hero-tag" onclick="quickSearch('Commercial')">Commercial</span>
+      <span class="hero-tag" onclick="quickSearch('Enseignant')">Enseignant</span>
+      <span class="hero-tag" onclick="quickSearch('Designer')">Designer</span>
+      <span class="hero-tag" onclick="quickSearch('Logistique')">Logistique</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" id="countOffres">247</div>
+      <div class="stat-lbl">Offres actives</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1 840</div>
+      <div class="stat-lbl">Candidats inscrits</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">312</div>
+      <div class="stat-lbl">Entreprises</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">14</div>
+      <div class="stat-lbl">Pays couverts</div>
+    </div>
+  </div>
+
+  <!-- OFFRES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Offres récentes</div>
+      <span class="section-link" id="resultCount">247 offres trouvées</span>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('tous', this)">Tous</button>
+      <button class="filter-btn" onclick="setFilter('CDI', this)">CDI</button>
+      <button class="filter-btn" onclick="setFilter('CDD', this)">CDD</button>
+      <button class="filter-btn" onclick="setFilter('Freelance', this)">Freelance</button>
+      <button class="filter-btn" onclick="setFilter('Stage', this)">Stage</button>
+      <button class="filter-btn" onclick="setFilter('Mission', this)">Mission</button>
+    </div>
+
+    <div class="jobs-grid" id="jobsGrid"></div>
+  </div>
+
+  <!-- SERVICES SECTION -->
+  <div class="services-section">
+    <div class="services-inner">
+      <div class="section-header">
+        <div class="section-title">Talents & Petits commerces</div>
+        <span class="section-link" onclick="showPage('services')">Voir tous →</span>
+      </div>
+      <p style="color:rgba(255,255,255,0.5);font-size:0.88rem;margin-bottom:0.5rem;">Trouvez un artisan, un prestataire ou achetez un service à prix fixe.</p>
+      <div class="service-cards" id="serviceCards"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PAGE PUBLIER -->
+<div id="page-publier" class="page">
+  <div class="publish-page">
+    <div class="publish-header">
+      <h2>Publier une offre d'emploi</h2>
+      <p>Votre annonce sera visible par des milliers de candidats en Afrique francophone.</p>
+    </div>
+
+    <div class="success-banner" id="publishSuccess">
+      ✅ Votre offre a été publiée avec succès ! Elle apparaît maintenant dans les résultats.
+    </div>
+
+    <div class="form-card">
+      <div class="form-section-title">Informations sur le poste</div>
+
+      <div class="form-group">
+        <label class="form-label">Intitulé du poste <span class="req">*</span></label>
+        <input type="text" class="form-input" id="jobTitle" placeholder="Ex: Développeur React Junior, Comptable senior...">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Secteur d'activité <span class="req">*</span></label>
+          <select class="form-select" id="jobSector">
+            <option value="">Choisir un secteur</option>
+            <option>Tech & Digital</option>
+            <option>Commerce</option>
+            <option>Éducation</option>
+            <option>Santé</option>
+            <option>BTP & Artisanat</option>
+            <option>Transport</option>
+            <option>Finance</option>
+            <option>Agriculture</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ville <span class="req">*</span></label>
+          <input type="text" class="form-input" id="jobCity" placeholder="Ex: Dakar, Abidjan, Lomé...">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Type de contrat <span class="req">*</span></label>
+        <div class="radio-group" id="contractType">
+          <label class="radio-card selected" onclick="selectRadio(this,'contractType')">
+            <input type="radio" name="contract" value="CDI" checked>
+            <div class="rc-label">CDI</div>
+            <div class="rc-sub">Temps plein</div>
+          </label>
+          <label class="radio-card" onclick="selectRadio(this,'contractType')">
+            <input type="radio" name="contract" value="CDD">
+            <div class="rc-label">CDD</div>
+            <div class="rc-sub">Durée limitée</div>
+          </label>
+          <label class="radio-card" onclick="selectRadio(this,'contractType')">
+            <input type="radio" name="contract" value="Freelance">
+            <div class="rc-label">Freelance</div>
+            <div class="rc-sub">Mission</div>
+          </label>
+          <label class="radio-card" onclick="selectRadio(this,'contractType')">
+            <input type="radio" name="contract" value="Stage">
+            <div class="rc-label">Stage</div>
+            <div class="rc-sub">Formation</div>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-section-title">Description & prérequis</div>
+
+      <div class="form-group">
+        <label class="form-label">Description du poste <span class="req">*</span></label>
+        <textarea class="form-textarea" id="jobDesc" placeholder="Décrivez les missions, le contexte de l'entreprise, les responsabilités attendues..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Profil recherché</label>
+        <textarea class="form-textarea" id="jobProfile" placeholder="Compétences requises, niveau d'expérience, diplômes..." style="min-height:90px;"></textarea>
+      </div>
+
+      <div class="form-section-title">Rémunération & entreprise</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Salaire / Rémunération</label>
+          <input type="text" class="form-input" id="jobSalary" placeholder="Ex: 250 000 FCFA/mois">
+          <div class="form-hint">Laisser vide pour afficher "À négocier"</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nom de l'entreprise <span class="req">*</span></label>
+          <input type="text" class="form-input" id="jobCompany" placeholder="Nom de votre entreprise">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Email de contact <span class="req">*</span></label>
+          <input type="email" class="form-input" id="jobEmail" placeholder="recrutement@entreprise.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Téléphone / WhatsApp</label>
+          <input type="tel" class="form-input" id="jobPhone" placeholder="+221 77 000 00 00">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-ghost" onclick="showPage('accueil')">Annuler</button>
+        <button class="btn-submit" onclick="publishJob()">Publier l'offre →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE SERVICES -->
+<div id="page-services" class="page">
+  <div class="section" style="max-width:1100px">
+    <div class="publish-header">
+      <h2 style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:.4rem">Talents & Services</h2>
+      <p style="color:var(--gris);font-size:.92rem">Artisans, commerçants et prestataires disponibles près de vous.</p>
+    </div>
+
+    <div class="filters" style="margin-bottom:1.5rem">
+      <button class="filter-btn active" onclick="setServiceFilter('tous',this)">Tous</button>
+      <button class="filter-btn" onclick="setServiceFilter('Artisanat',this)">🔧 Artisanat</button>
+      <button class="filter-btn" onclick="setServiceFilter('Domestique',this)">🏠 Domestique</button>
+      <button class="filter-btn" onclick="setServiceFilter('Beauté',this)">💇 Beauté</button>
+      <button class="filter-btn" onclick="setServiceFilter('Transport',this)">🚗 Transport</button>
+      <button class="filter-btn" onclick="setServiceFilter('Cours',this)">📚 Cours</button>
+    </div>
+
+    <div class="jobs-grid" id="servicesGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL POSTULER -->
+<div class="modal-overlay" id="applyModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('applyModal')">✕</button>
+    <h3>Postuler à l'offre</h3>
+    <div class="modal-job-info">
+      <div id="modalJobBadge" class="company-logo" style="width:36px;height:36px;font-size:.9rem;border-radius:8px;"></div>
+      <div>
+        <div style="font-weight:600;font-size:.9rem" id="modalJobTitle"></div>
+        <div style="font-size:.8rem;color:var(--gris)" id="modalJobCompany"></div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Votre nom complet <span class="req">*</span></label>
+      <input type="text" class="form-input" id="applyName" placeholder="Prénom et nom">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Téléphone / WhatsApp <span class="req">*</span></label>
+      <input type="tel" class="form-input" id="applyPhone" placeholder="+221 77 000 00 00">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" id="applyEmail" placeholder="votre@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Lettre de motivation courte</label>
+      <textarea class="form-textarea" id="applyLetter" placeholder="Pourquoi êtes-vous le bon candidat ? (5-10 lignes)" style="min-height:100px;"></textarea>
+    </div>
+    <div class="profile-section">
+      <p>📎 Ajoutez un lien vers votre profil LinkedIn, portfolio ou CV en ligne (optionnel)</p>
+      <input type="url" class="form-input" placeholder="https://linkedin.com/in/...">
+    </div>
+    <div class="form-actions" style="margin-top:1rem;padding-top:1rem">
+      <button class="btn-ghost" onclick="closeModal('applyModal')">Annuler</button>
+      <button class="btn-submit" onclick="submitApplication()">Envoyer ma candidature →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LOGIN -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h3 style="margin-bottom:1.5rem">Se connecter</h3>
+    <div class="form-group">
+      <label class="form-label">Téléphone ou email</label>
+      <input type="text" class="form-input" placeholder="+221 77... ou email@...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Mot de passe</label>
+      <input type="password" class="form-input" placeholder="••••••••">
+    </div>
+    <button class="btn-submit" style="width:100%;padding:.75rem" onclick="closeModal('loginModal');showToast('Connexion réussie !')">Se connecter</button>
+    <p style="text-align:center;margin-top:1rem;font-size:.84rem;color:var(--gris)">
+      Pas encore de compte ? <a href="#" style="color:var(--vert);font-weight:500">Créer un compte</a>
+    </p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DONNÉES ──
+const JOBS = [
+  { id:1, title:'Développeur React / Node.js', company:'TechSénégal', city:'Dakar', country:'Sénégal', sector:'Tech & Digital', type:'CDI', salary:'350 000 FCFA', featured:true, date:'Il y a 2j', logo:'TS', logoColor:'#E1F5EE', logoText:'#0F6E56' },
+  { id:2, title:'Responsable commercial terrain', company:'Orange Money', city:'Abidjan', country:'Côte d\'Ivoire', sector:'Commerce', type:'CDI', salary:'280 000 FCFA', featured:false, date:'Il y a 3j', logo:'OM', logoColor:'#FEF3DC', logoText:'#8B5E0A' },
+  { id:3, title:'Enseignant(e) de mathématiques', company:'École Excellence', city:'Lomé', country:'Togo', sector:'Éducation', type:'CDD', salary:'120 000 FCFA', featured:false, date:'Il y a 1j', logo:'EE', logoColor:'#EEEDFE', logoText:'#3C3489' },
+  { id:4, title:'Designer UX/UI Senior', company:'Agence Créa+', city:'Dakar', country:'Sénégal', sector:'Tech & Digital', type:'Freelance', salary:'À négocier', featured:true, date:'Aujourd\'hui', logo:'AC', logoColor:'#FBEAF0', logoText:'#72243E' },
+  { id:5, title:'Comptable junior', company:'Groupe Bolloré Africa', city:'Cotonou', country:'Bénin', sector:'Finance', type:'Stage', salary:'80 000 FCFA', featured:false, date:'Il y a 5j', logo:'GB', logoColor:'#E1F5EE', logoText:'#0F6E56' },
+  { id:6, title:'Ingénieur BTP / Chef de chantier', company:'BuildCo Afrique', city:'Bamako', country:'Mali', sector:'BTP & Artisanat', type:'CDI', salary:'420 000 FCFA', featured:false, date:'Il y a 4j', logo:'BC', logoColor:'#FAEEDA', logoText:'#633806' },
+  { id:7, title:'Community Manager', company:'StartupCI', city:'Abidjan', country:'Côte d\'Ivoire', sector:'Tech & Digital', type:'CDD', salary:'150 000 FCFA', featured:false, date:'Il y a 6j', logo:'SC', logoColor:'#EEEDFE', logoText:'#3C3489' },
+  { id:8, title:'Chauffeur / Livreur moto', company:'Jumia Logistics', city:'Dakar', country:'Sénégal', sector:'Transport', type:'Mission', salary:'Commission', featured:false, date:'Il y a 1j', logo:'JL', logoColor:'#FAEEDA', logoText:'#633806' },
+  { id:9, title:'Médecin généraliste', company:'Clinique du Plateau', city:'Abidjan', country:'Côte d\'Ivoire', sector:'Santé', type:'CDI', salary:'600 000 FCFA', featured:true, date:'Il y a 2j', logo:'CP', logoColor:'#FCEBEB', logoText:'#A32D2D' },
+  { id:10, title:'Agronome terrain', company:'AgriSahel ONG', city:'Niamey', country:'Niger', sector:'Agriculture', type:'CDD', salary:'200 000 FCFA', featured:false, date:'Il y a 7j', logo:'AS', logoColor:'#E1F5EE', logoText:'#0F6E56' },
+];
+
+const SERVICES = [
+  { id:1, name:'Mamadou D.', role:'Plombier', city:'Dakar', price:'5 000 FCFA', rating:4.8, reviews:127, cat:'Artisanat', icon:'🔧', available:true },
+  { id:2, name:'Fatou S.', role:'Couturière', city:'Abidjan', price:'3 000 FCFA', rating:4.9, reviews:84, cat:'Beauté', icon:'🪡', available:true },
+  { id:3, name:'Kofi A.', role:'Electricien', city:'Lomé', price:'7 000 FCFA', rating:4.7, reviews:53, cat:'Artisanat', icon:'⚡', available:false },
+  { id:4, name:'Aïcha B.', role:'Femme de ménage', city:'Dakar', price:'2 500 FCFA', rating:4.6, reviews:210, cat:'Domestique', icon:'🏠', available:true },
+  { id:5, name:'Ibrahim T.', role:'Livreur moto', city:'Abidjan', price:'1 500 FCFA', rating:4.5, reviews:320, cat:'Transport', icon:'🏍', available:true },
+  { id:6, name:'Marie N.', role:'Prof de maths', city:'Cotonou', price:'10 000 FCFA', rating:5.0, reviews:42, cat:'Cours', icon:'📐', available:true },
+];
+
+let activeFilter = 'tous';
+let activeServiceFilter = 'tous';
+let publishedJobs = [];
+
+function renderJobs(list) {
+  const grid = document.getElementById('jobsGrid');
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-state"><div class="big-icon">🔍</div><p>Aucune offre ne correspond à votre recherche.<br>Essayez d\'autres mots-clés ou modifiez vos filtres.</p></div>';
+    document.getElementById('resultCount').textContent = '0 offres trouvées';
+    return;
+  }
+  document.getElementById('resultCount').textContent = list.length + ' offre' + (list.length > 1 ? 's' : '') + ' trouvée' + (list.length > 1 ? 's' : '');
+  grid.innerHTML = list.map(j => `
+    <div class="job-card ${j.featured ? 'featured' : ''}" onclick="openApply(${j.id})">
+      <div class="card-top">
+        <div class="company-logo" style="background:${j.logoColor};color:${j.logoText}">${j.logo}</div>
+        <div class="card-info">
+          <div class="card-title">${j.title}</div>
+          <div class="card-company">${j.company}</div>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-type">${j.type}</span>
+        <span class="tag tag-sector">${j.sector}</span>
+        <span class="tag tag-loc">📍 ${j.city}, ${j.country}</span>
+      </div>
+      <div class="card-footer">
+        <div>
+          <div class="card-salary">${j.salary}</div>
+          <div class="card-date">${j.date}</div>
+        </div>
+        <button class="btn-postuler" onclick="event.stopPropagation();openApply(${j.id})">Postuler</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderServices(list) {
+  const grid = document.getElementById('servicesGrid');
+  if (!grid) return;
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-state"><div class="big-icon">🔍</div><p>Aucun prestataire dans cette catégorie.</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map(s => `
+    <div class="job-card" style="cursor:default">
+      <div class="card-top">
+        <div class="company-logo" style="background:var(--vert-cl);color:var(--vert);font-size:1.4rem;">${s.icon}</div>
+        <div class="card-info">
+          <div class="card-title">${s.name}</div>
+          <div class="card-company">${s.role} — 📍 ${s.city}</div>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-type">${s.cat}</span>
+        <span class="tag" style="background:${s.available ? 'var(--vert-cl)' : 'var(--or-cl)'};color:${s.available ? 'var(--vert)' : '#8B5E0A'}">
+          ${s.available ? '● Disponible' : '○ Demain'}
+        </span>
+      </div>
+      <div class="card-footer">
+        <div>
+          <div class="card-salary">${s.price}/interv.</div>
+          <div class="card-date">⭐ ${s.rating} · ${s.reviews} avis</div>
+        </div>
+        <button class="btn-postuler" onclick="showToast('Contacter ${s.name} — fonctionnalité à venir !')">Contacter</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderServiceCards() {
+  const el = document.getElementById('serviceCards');
+  if (!el) return;
+  const cats = [
+    { icon:'🔧', name:'Artisanat', count:48, price:'dès 3 000 FCFA' },
+    { icon:'🏠', name:'Domestique', count:72, price:'dès 1 500 FCFA' },
+    { icon:'💇', name:'Beauté', count:35, price:'dès 2 000 FCFA' },
+    { icon:'🚗', name:'Transport', count:91, price:'dès 1 000 FCFA' },
+    { icon:'📚', name:'Cours', count:29, price:'dès 5 000 FCFA' },
+    { icon:'📸', name:'Photographie', count:18, price:'dès 15 000 FCFA' },
+  ];
+  el.innerHTML = cats.map(c => `
+    <div class="service-card" onclick="showPage('services')">
+      <div class="sc-icon">${c.icon}</div>
+      <div class="sc-name">${c.name}</div>
+      <div class="sc-count">${c.count} prestataires</div>
+      <div class="sc-price">${c.price}</div>
+    </div>
+  `).join('');
+}
+
+function filterJobs() {
+  const kw = document.getElementById('searchKeyword').value.toLowerCase();
+  const city = document.getElementById('searchCity').value.toLowerCase();
+  const sector = document.getElementById('searchSector').value;
+  const all = [...publishedJobs, ...JOBS];
+  let filtered = all.filter(j => {
+    const matchKw = !kw || j.title.toLowerCase().includes(kw) || j.company.toLowerCase().includes(kw);
+    const matchCity = !city || j.city.toLowerCase().includes(city) || j.country.toLowerCase().includes(city);
+    const matchSector = !sector || j.sector === sector;
+    const matchType = activeFilter === 'tous' || j.type === activeFilter;
+    return matchKw && matchCity && matchSector && matchType;
+  });
+  renderJobs(filtered);
+}
+
+function setFilter(type, btn) {
+  activeFilter = type;
+  document.querySelectorAll('.filters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterJobs();
+}
+
+function setServiceFilter(cat, btn) {
+  activeServiceFilter = cat;
+  document.querySelectorAll('#page-services .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const list = cat === 'tous' ? SERVICES : SERVICES.filter(s => s.cat === cat);
+  renderServices(list);
+}
+
+function quickSearch(term) {
+  document.getElementById('searchKeyword').value = term;
+  filterJobs();
+  document.getElementById('jobsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const map = { accueil: 0, services: 1, publier: 2 };
+  const links = document.querySelectorAll('.nav-links a');
+  if (map[name] !== undefined) links[map[name]].classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'services') renderServices(SERVICES);
+}
+
+function selectRadio(card, group) {
+  document.querySelectorAll(`#${group} .radio-card`).forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+}
+
+function publishJob() {
+  const title = document.getElementById('jobTitle').value.trim();
+  const company = document.getElementById('jobCompany').value.trim();
+  const city = document.getElementById('jobCity').value.trim();
+  const sector = document.getElementById('jobSector').value;
+  if (!title || !company || !city || !sector) {
+    showToast('Veuillez remplir tous les champs obligatoires (*)');
+    return;
+  }
+  const selected = document.querySelector('#contractType .radio-card.selected input');
+  const type = selected ? selected.value : 'CDI';
+  const salary = document.getElementById('jobSalary').value.trim() || 'À négocier';
+  const logos = company.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+  const colors = [['#E1F5EE','#0F6E56'],['#FEF3DC','#8B5E0A'],['#EEEDFE','#3C3489'],['#FBEAF0','#72243E']];
+  const c = colors[publishedJobs.length % colors.length];
+  const newJob = {
+    id: Date.now(), title, company, city,
+    country: 'Afrique', sector, type, salary,
+    featured: false, date: "À l'instant",
+    logo: logos, logoColor: c[0], logoText: c[1]
+  };
+  publishedJobs.unshift(newJob);
+  document.getElementById('countOffres').textContent = JOBS.length + publishedJobs.length;
+  document.getElementById('publishSuccess').classList.add('show');
+  setTimeout(() => document.getElementById('publishSuccess').classList.remove('show'), 5000);
+  showToast('Offre publiée ! Redirection vers les annonces...');
+  setTimeout(() => { showPage('accueil'); filterJobs(); }, 2000);
+  ['jobTitle','jobCompany','jobCity','jobSalary','jobEmail','jobPhone','jobDesc','jobProfile'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('jobSector').value = '';
+}
+
+let currentJobId = null;
+function openApply(id) {
+  const job = [...publishedJobs, ...JOBS].find(j => j.id === id);
+  if (!job) return;
+  currentJobId = id;
+  document.getElementById('modalJobTitle').textContent = job.title;
+  document.getElementById('modalJobCompany').textContent = job.company + ' · ' + job.city;
+  const badge = document.getElementById('modalJobBadge');
+  badge.textContent = job.logo;
+  badge.style.background = job.logoColor;
+  badge.style.color = job.logoText;
+  showModal('applyModal');
+}
+
+function submitApplication() {
+  const name = document.getElementById('applyName').value.trim();
+  const phone = document.getElementById('applyPhone').value.trim();
+  if (!name || !phone) { showToast('Nom et téléphone sont obligatoires'); return; }
+  closeModal('applyModal');
+  showToast('Candidature envoyée avec succès ! L\'employeur vous contactera sous 48h.');
+  ['applyName','applyPhone','applyEmail','applyLetter'].forEach(id => { document.getElementById(id).value = ''; });
+}
+
+function showModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+renderJobs(JOBS);
+renderServiceCards();
+</script>
+</body>
+</html>
