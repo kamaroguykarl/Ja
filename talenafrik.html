@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalenAfrik — Jobs & Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Bricolage+Grotesque:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --indigo:    #3D52D5;
+  --indigo-d:  #2A3BA0;
+  --indigo-l:  #EEF0FC;
+  --indigo-m:  #C5CBF5;
+  --teal:      #0E9F8A;
+  --teal-l:    #E0F5F2;
+  --rose:      #E85B7A;
+  --rose-l:    #FDEEF2;
+  --amber:     #F5A623;
+  --amber-l:   #FEF4E3;
+  --slate:     #1C2340;
+  --slate-m:   #4A5280;
+  --slate-l:   #8890B5;
+  --bg:        #F6F7FB;
+  --white:     #FFFFFF;
+  --border:    #E4E7F2;
+  --success:   #16A34A;
+  --success-l: #DCFCE7;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Bricolage Grotesque',sans-serif;background:var(--bg);color:var(--slate);min-height:100vh;font-size:15px;}
+
+/* ─── SCREENS ─── */
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* ─── LANDING NAV ─── */
+.ln{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px;}
+.logo{font-family:'Clash Display',sans-serif;font-size:1.4rem;font-weight:700;color:var(--slate);letter-spacing:-.5px;}
+.logo span{color:var(--indigo);}
+.ln-btns{display:flex;gap:.6rem;align-items:center;}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.2rem;border-radius:8px;font-family:'Bricolage Grotesque',sans-serif;font-size:.85rem;font-weight:500;cursor:pointer;border:none;transition:all .18s;}
+.btn-ghost{background:transparent;border:1.5px solid var(--border);color:var(--slate-m);}
+.btn-ghost:hover{border-color:var(--indigo);color:var(--indigo);}
+.btn-indigo{background:var(--indigo);color:#fff;}
+.btn-indigo:hover{background:var(--indigo-d);}
+.btn-teal{background:var(--teal);color:#fff;}
+.btn-teal:hover{background:#0b8575;}
+.btn-rose{background:var(--rose);color:#fff;}
+.btn-rose:hover{background:#d44a69;}
+.btn-outline-indigo{background:transparent;border:1.5px solid var(--indigo);color:var(--indigo);}
+.btn-outline-indigo:hover{background:var(--indigo-l);}
+.btn-lg{padding:.75rem 1.8rem;font-size:.95rem;border-radius:10px;}
+.btn-sm{padding:.35rem .85rem;font-size:.78rem;border-radius:6px;}
+
+/* ─── HERO ─── */
+.hero{background:linear-gradient(135deg,var(--slate) 0%,#2A3270 60%,#1A3A5C 100%);padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%235566FF' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none;}
+.hero-chip{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.8);font-size:.78rem;padding:.3rem .9rem;border-radius:999px;margin-bottom:1.5rem;}
+.hero-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block;}
+.hero h1{font-family:'Clash Display',sans-serif;font-size:clamp(2rem,5vw,3.6rem);font-weight:700;color:#fff;line-height:1.1;letter-spacing:-.8px;margin-bottom:1rem;}
+.hero h1 .hl{color:var(--teal);}
+.hero p{color:rgba(255,255,255,.55);font-size:1rem;max-width:500px;margin:0 auto 2.5rem;line-height:1.7;}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.hero-cta-job{background:#fff;color:var(--slate);padding:.8rem 1.8rem;border-radius:10px;font-weight:600;font-size:.95rem;cursor:pointer;border:none;font-family:'Bricolage Grotesque',sans-serif;transition:all .2s;}
+.hero-cta-job:hover{background:var(--indigo-l);color:var(--indigo);}
+.hero-cta-biz{background:var(--teal);color:#fff;padding:.8rem 1.8rem;border-radius:10px;font-weight:600;font-size:.95rem;cursor:pointer;border:none;font-family:'Bricolage Grotesque',sans-serif;transition:all .2s;}
+.hero-cta-biz:hover{background:#0b8575;}
+.hero-sub{font-size:.78rem;color:rgba(255,255,255,.35);margin-top:1rem;}
+
+/* ─── SEARCH ─── */
+.search-wrap{background:var(--white);border-radius:16px;padding:1.2rem;max-width:720px;margin:0 auto;box-shadow:0 8px 32px rgba(28,35,64,.12);position:relative;}
+.search-row{display:flex;gap:.6rem;align-items:center;}
+.sf{flex:1;display:flex;align-items:center;gap:.5rem;border:1.5px solid var(--border);border-radius:9px;padding:.65rem 1rem;transition:border-color .2s;}
+.sf:focus-within{border-color:var(--indigo);}
+.sf input{border:none;outline:none;font-family:'Bricolage Grotesque',sans-serif;font-size:.9rem;color:var(--slate);width:100%;background:transparent;}
+.sf input::placeholder{color:var(--slate-l);}
+.si{font-size:.95rem;color:var(--slate-l);flex-shrink:0;}
+.ss{border:1.5px solid var(--border);border-radius:9px;padding:.65rem 1rem;font-family:'Bricolage Grotesque',sans-serif;font-size:.88rem;color:var(--slate);outline:none;background:#fff;min-width:150px;cursor:pointer;}
+.ss:focus{border-color:var(--indigo);}
+.btn-search{background:var(--indigo);border:none;color:#fff;padding:.65rem 1.4rem;border-radius:9px;font-weight:600;font-size:.88rem;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;transition:background .2s;white-space:nowrap;}
+.btn-search:hover{background:var(--indigo-d);}
+
+/* ─── STATS ─── */
+.stats{display:flex;justify-content:center;background:var(--indigo);flex-wrap:wrap;}
+.stat{padding:1.1rem 2.5rem;text-align:center;border-right:1px solid rgba(255,255,255,.15);}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:'Clash Display',sans-serif;font-size:1.5rem;font-weight:700;color:#fff;}
+.stat-l{font-size:.75rem;color:rgba(255,255,255,.6);margin-top:2px;}
+
+/* ─── JOB BOARD ─── */
+.board{max-width:1120px;margin:0 auto;padding:2.5rem 1.5rem;}
+.board-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;}
+.board-title{font-family:'Clash Display',sans-serif;font-size:1.3rem;font-weight:600;}
+.board-count{font-size:.82rem;color:var(--slate-l);}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+.fb{background:var(--white);border:1.5px solid var(--border);color:var(--slate-m);padding:.35rem .9rem;border-radius:999px;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .15s;font-family:'Bricolage Grotesque',sans-serif;}
+.fb:hover{border-color:var(--indigo);color:var(--indigo);}
+.fb.on{background:var(--indigo-l);border-color:var(--indigo);color:var(--indigo);}
+.jobs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:1rem;}
+
+/* ─── JOB CARD ─── */
+.jc{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:1.2rem;cursor:pointer;transition:all .2s;position:relative;}
+.jc:hover{border-color:var(--indigo);box-shadow:0 6px 24px rgba(61,82,213,.1);transform:translateY(-2px);}
+.jc-feat::before{content:'★ En vedette';position:absolute;top:0;right:1rem;background:var(--amber);color:#7A4F00;font-size:.68rem;font-weight:700;padding:.18rem .6rem;border-radius:0 0 6px 6px;}
+.jc-top{display:flex;gap:.9rem;align-items:flex-start;margin-bottom:.9rem;}
+.jc-logo{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:'Clash Display',sans-serif;font-size:.95rem;font-weight:700;flex-shrink:0;}
+.jc-meta{flex:1;min-width:0;}
+.jc-title{font-weight:600;font-size:.95rem;margin-bottom:.2rem;line-height:1.3;}
+.jc-co{font-size:.8rem;color:var(--slate-m);}
+.jc-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.85rem;}
+.tag{padding:.2rem .6rem;border-radius:5px;font-size:.72rem;font-weight:500;}
+.t-blue{background:var(--indigo-l);color:var(--indigo);}
+.t-teal{background:var(--teal-l);color:var(--teal);}
+.t-gray{background:var(--bg);color:var(--slate-m);}
+.t-amber{background:var(--amber-l);color:#7A4F00;}
+.jc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:.85rem;border-top:1px solid var(--border);}
+.jc-sal{font-weight:600;font-size:.88rem;color:var(--teal);}
+.jc-date{font-size:.72rem;color:var(--slate-l);}
+.btn-apply{background:var(--indigo);border:none;color:#fff;padding:.38rem .95rem;border-radius:7px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;transition:background .15s;}
+.btn-apply:hover{background:var(--indigo-d);}
+
+/* ─── SERVICES SECTION ─── */
+.svc-section{background:linear-gradient(135deg,#0E2340 0%,#162B4A 100%);padding:3rem 1.5rem;}
+.svc-inner{max-width:1120px;margin:0 auto;}
+.svc-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;}
+.svc-title{font-family:'Clash Display',sans-serif;font-size:1.3rem;font-weight:600;color:#fff;}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.85rem;margin-top:1rem;}
+.svc-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:1.1rem;cursor:pointer;transition:all .2s;}
+.svc-card:hover{background:rgba(255,255,255,.1);border-color:rgba(14,159,138,.4);}
+.svc-icon{font-size:1.6rem;margin-bottom:.6rem;}
+.svc-name{font-weight:600;color:#fff;font-size:.9rem;}
+.svc-cnt{font-size:.76rem;color:rgba(255,255,255,.4);margin-top:.15rem;}
+.svc-price{font-size:.82rem;color:var(--teal);font-weight:600;margin-top:.45rem;}
+
+/* ─── MODALS ─── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);}
+.overlay.open{display:flex;}
+.modal{background:#fff;border-radius:18px;width:100%;position:relative;max-height:92vh;overflow-y:auto;}
+.modal-sm{max-width:460px;}
+.modal-md{max-width:580px;}
+.modal-lg{max-width:700px;}
+.modal-xl{max-width:900px;}
+.mhdr{padding:1.6rem 1.6rem 1rem;border-bottom:1px solid var(--border);}
+.mhdr h2{font-family:'Clash Display',sans-serif;font-size:1.3rem;font-weight:600;}
+.mhdr p{font-size:.84rem;color:var(--slate-l);margin-top:.3rem;}
+.mbody{padding:1.4rem 1.6rem;}
+.mfoot{padding:1rem 1.6rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.6rem;}
+.mclose{position:absolute;top:1rem;right:1rem;background:var(--bg);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;color:var(--slate-m);display:flex;align-items:center;justify-content:center;}
+
+/* ─── FORMS ─── */
+.fg{margin-bottom:1rem;}
+.fl{display:block;font-size:.82rem;font-weight:500;color:var(--slate);margin-bottom:.35rem;}
+.fl .req{color:var(--rose);}
+.fi,.fsel,.fta{width:100%;padding:.65rem .9rem;border:1.5px solid var(--border);border-radius:9px;font-family:'Bricolage Grotesque',sans-serif;font-size:.88rem;color:var(--slate);background:#fff;outline:none;transition:border-color .2s;}
+.fi:focus,.fsel:focus,.fta:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(61,82,213,.08);}
+.fta{resize:vertical;min-height:100px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.fhint{font-size:.74rem;color:var(--slate-l);margin-top:.3rem;}
+
+/* ─── TABS (auth) ─── */
+.auth-tabs{display:flex;border-bottom:1.5px solid var(--border);margin-bottom:1.2rem;}
+.auth-tab{flex:1;padding:.7rem;text-align:center;font-weight:600;font-size:.85rem;color:var(--slate-l);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1.5px;transition:all .2s;}
+.auth-tab.on{color:var(--indigo);border-color:var(--indigo);}
+
+/* ─── ACCOUNT TYPE CARDS ─── */
+.acct-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0;}
+.acct-card{border:2px solid var(--border);border-radius:13px;padding:1.2rem;cursor:pointer;transition:all .2s;text-align:center;}
+.acct-card:hover{border-color:var(--indigo-m);}
+.acct-card.sel{border-color:var(--indigo);background:var(--indigo-l);}
+.acct-icon{font-size:2rem;margin-bottom:.6rem;}
+.acct-name{font-weight:600;font-size:.95rem;margin-bottom:.3rem;}
+.acct-sub{font-size:.78rem;color:var(--slate-m);line-height:1.5;}
+.acct-price{display:inline-block;margin-top:.6rem;background:var(--teal-l);color:var(--teal);font-size:.75rem;font-weight:600;padding:.2rem .65rem;border-radius:5px;}
+
+/* ─── PRICING ─── */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin:1rem 0;}
+.price-card{border:2px solid var(--border);border-radius:13px;padding:1.2rem;cursor:pointer;transition:all .2s;text-align:center;}
+.price-card:hover{border-color:var(--indigo-m);}
+.price-card.sel,.price-card.pop{border-color:var(--indigo);background:var(--indigo-l);}
+.pc-badge{font-size:.7rem;font-weight:700;background:var(--indigo);color:#fff;padding:.15rem .5rem;border-radius:4px;display:inline-block;margin-bottom:.5rem;}
+.pc-name{font-weight:700;font-size:.95rem;margin-bottom:.3rem;}
+.pc-price{font-family:'Clash Display',sans-serif;font-size:1.8rem;font-weight:700;color:var(--indigo);}
+.pc-price span{font-size:.8rem;font-weight:400;color:var(--slate-l);}
+.pc-features{list-style:none;text-align:left;margin-top:.8rem;font-size:.78rem;color:var(--slate-m);display:flex;flex-direction:column;gap:.3rem;}
+.pc-features li::before{content:'✓ ';color:var(--teal);font-weight:700;}
+
+/* ─── PAYMENT ─── */
+.pay-methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.7rem;margin:1rem 0;}
+.pay-card{border:2px solid var(--border);border-radius:10px;padding:.8rem;cursor:pointer;transition:all .18s;text-align:center;}
+.pay-card:hover{border-color:var(--indigo-m);}
+.pay-card.sel{border-color:var(--indigo);background:var(--indigo-l);}
+.pay-name{font-size:.8rem;font-weight:600;margin-top:.4rem;}
+.pay-sub{font-size:.7rem;color:var(--slate-l);}
+.pay-icon{font-size:1.5rem;}
+
+/* ─── CANDIDATE DASHBOARD ─── */
+.cand-layout{display:flex;min-height:calc(100vh - 64px);}
+.sidebar{width:220px;background:var(--white);border-right:1px solid var(--border);padding:1.2rem 0;flex-shrink:0;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;}
+.sb-user{padding:.8rem 1.2rem 1.2rem;border-bottom:1px solid var(--border);margin-bottom:.5rem;}
+.sb-avatar{width:40px;height:40px;border-radius:10px;background:var(--indigo-l);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:var(--indigo);margin-bottom:.6rem;}
+.sb-name{font-weight:600;font-size:.88rem;}
+.sb-role{font-size:.73rem;color:var(--slate-l);margin-top:.15rem;}
+.sb-badge{display:inline-block;font-size:.65rem;padding:.1rem .45rem;border-radius:4px;margin-top:.3rem;font-weight:600;}
+.sb-badge-free{background:var(--indigo-l);color:var(--indigo);}
+.sb-badge-biz{background:var(--teal-l);color:var(--teal);}
+.sb-nav{list-style:none;}
+.sb-nav li a{display:flex;align-items:center;gap:.7rem;padding:.65rem 1.2rem;font-size:.84rem;color:var(--slate-m);text-decoration:none;transition:all .15s;font-weight:500;cursor:pointer;}
+.sb-nav li a:hover{color:var(--indigo);background:var(--indigo-l);}
+.sb-nav li a.on{color:var(--indigo);background:var(--indigo-l);font-weight:600;border-right:2.5px solid var(--indigo);}
+.sb-nav li a .ni{width:18px;text-align:center;font-size:.95rem;}
+.sb-sep{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-l);padding:.8rem 1.2rem .3rem;}
+.main-content{flex:1;padding:2rem;overflow-y:auto;}
+
+/* ─── DASHBOARD PANELS ─── */
+.dpanel{display:none;}
+.dpanel.on{display:block;}
+.dp-hdr{margin-bottom:1.5rem;}
+.dp-hdr h2{font-family:'Clash Display',sans-serif;font-size:1.4rem;font-weight:600;}
+.dp-hdr p{font-size:.84rem;color:var(--slate-l);margin-top:.3rem;}
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:2rem;}
+.metric{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1rem;}
+.met-val{font-family:'Clash Display',sans-serif;font-size:1.6rem;font-weight:700;}
+.met-lbl{font-size:.75rem;color:var(--slate-l);margin-top:.2rem;}
+.met-chg{font-size:.73rem;margin-top:.3rem;font-weight:500;}
+.chg-up{color:var(--success);}
+
+/* ─── APPLICATIONS TABLE ─── */
+.table-wrap{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.table-hdr{padding:1rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.table-hdr h3{font-weight:600;font-size:.95rem;}
+table{width:100%;border-collapse:collapse;}
+th{font-size:.75rem;font-weight:600;color:var(--slate-l);padding:.65rem 1rem;text-align:left;background:var(--bg);border-bottom:1px solid var(--border);}
+td{padding:.8rem 1rem;font-size:.83rem;border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg);}
+.status{display:inline-flex;align-items:center;gap:.3rem;padding:.18rem .6rem;border-radius:5px;font-size:.72rem;font-weight:600;}
+.st-pending{background:var(--amber-l);color:#7A4F00;}
+.st-review{background:var(--indigo-l);color:var(--indigo);}
+.st-accept{background:var(--success-l);color:var(--success);}
+.st-reject{background:var(--rose-l);color:var(--rose);}
+
+/* ─── CHAT ─── */
+.chat-layout{display:flex;gap:0;height:calc(100vh - 64px - 4rem);min-height:500px;}
+.chat-list{width:260px;background:var(--white);border:1px solid var(--border);border-radius:14px 0 0 14px;overflow-y:auto;flex-shrink:0;}
+.chat-list-hdr{padding:.9rem 1rem;border-bottom:1px solid var(--border);font-weight:600;font-size:.88rem;}
+.chat-item{padding:.75rem 1rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;display:flex;gap:.7rem;align-items:flex-start;}
+.chat-item:hover{background:var(--bg);}
+.chat-item.on{background:var(--indigo-l);}
+.ci-av{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0;}
+.ci-info{flex:1;min-width:0;}
+.ci-name{font-weight:600;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ci-last{font-size:.73rem;color:var(--slate-l);margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ci-time{font-size:.68rem;color:var(--slate-l);flex-shrink:0;}
+.ci-unread{background:var(--indigo);color:#fff;font-size:.65rem;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.chat-window{flex:1;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--border);border-left:none;border-radius:0 14px 14px 0;overflow:hidden;}
+.chat-win-hdr{padding:.9rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.8rem;}
+.cw-avatar{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;}
+.cw-name{font-weight:600;font-size:.88rem;}
+.cw-status{font-size:.73rem;color:var(--teal);}
+.chat-messages{flex:1;overflow-y:auto;padding:1.2rem;display:flex;flex-direction:column;gap:.7rem;background:var(--bg);}
+.msg{max-width:70%;padding:.65rem .9rem;border-radius:12px;font-size:.84rem;line-height:1.5;}
+.msg-in{background:var(--white);border:1px solid var(--border);align-self:flex-start;border-radius:4px 12px 12px 12px;}
+.msg-out{background:var(--indigo);color:#fff;align-self:flex-end;border-radius:12px 4px 12px 12px;}
+.msg-time{font-size:.66rem;opacity:.6;margin-top:.3rem;}
+.msg-sender{font-size:.7rem;font-weight:600;margin-bottom:.2rem;color:var(--slate-l);}
+.chat-input-area{padding:.8rem 1rem;border-top:1px solid var(--border);background:var(--white);}
+.quick-replies{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.6rem;}
+.qr{background:var(--bg);border:1px solid var(--border);color:var(--slate-m);padding:.25rem .7rem;border-radius:999px;font-size:.73rem;cursor:pointer;transition:all .15s;font-family:'Bricolage Grotesque',sans-serif;}
+.qr:hover{border-color:var(--indigo);color:var(--indigo);}
+.chat-input-row{display:flex;gap:.6rem;}
+.chat-input{flex:1;border:1.5px solid var(--border);border-radius:10px;padding:.6rem 1rem;font-family:'Bricolage Grotesque',sans-serif;font-size:.85rem;outline:none;transition:border-color .2s;}
+.chat-input:focus{border-color:var(--indigo);}
+.btn-send{background:var(--indigo);border:none;color:#fff;padding:.6rem 1.2rem;border-radius:9px;cursor:pointer;font-size:.85rem;font-weight:600;font-family:'Bricolage Grotesque',sans-serif;}
+
+/* ─── EMPLOYER BOARD ─── */
+.emp-offer-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:1.2rem;margin-bottom:1rem;}
+.eoc-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;}
+.eoc-title{font-weight:600;font-size:.95rem;}
+.eoc-stats{display:flex;gap:1.2rem;}
+.eoc-stat{text-align:center;}
+.eoc-stat .n{font-family:'Clash Display',sans-serif;font-size:1.2rem;font-weight:700;color:var(--indigo);}
+.eoc-stat .l{font-size:.7rem;color:var(--slate-l);}
+.appli-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.9rem;margin-bottom:.7rem;display:flex;gap:.9rem;align-items:flex-start;}
+.ac-av{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;}
+.ac-info{flex:1;}
+.ac-name{font-weight:600;font-size:.88rem;}
+.ac-meta{font-size:.75rem;color:var(--slate-l);margin-top:.2rem;}
+.ac-excerpt{font-size:.78rem;color:var(--slate-m);margin-top:.4rem;line-height:1.5;}
+.ac-btns{display:flex;gap:.5rem;margin-top:.6rem;}
+.resume-tag{display:inline-flex;align-items:center;gap:.3rem;background:var(--indigo-l);color:var(--indigo);font-size:.72rem;font-weight:600;padding:.18rem .55rem;border-radius:5px;}
+
+/* ─── PROFILE ─── */
+.profile-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1rem;}
+.profile-top{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.2rem;}
+.profile-av{width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem;flex-shrink:0;}
+.profile-name{font-family:'Clash Display',sans-serif;font-size:1.2rem;font-weight:600;}
+.profile-title{font-size:.85rem;color:var(--slate-m);margin-top:.2rem;}
+.profile-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem;}
+.skills-wrap{display:flex;gap:.4rem;flex-wrap:wrap;}
+.skill-tag{background:var(--indigo-l);color:var(--indigo);padding:.25rem .65rem;border-radius:6px;font-size:.75rem;font-weight:500;}
+.resume-upload{border:2px dashed var(--indigo-m);border-radius:12px;padding:1.5rem;text-align:center;cursor:pointer;transition:all .2s;}
+.resume-upload:hover{border-color:var(--indigo);background:var(--indigo-l);}
+.resume-upload .icon{font-size:2rem;margin-bottom:.5rem;}
+.resume-upload p{font-size:.84rem;color:var(--slate-m);}
+.resume-upload strong{color:var(--indigo);}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:9999;background:var(--slate);color:#fff;padding:.85rem 1.3rem;border-radius:11px;font-size:.84rem;border-left:3px solid var(--teal);transform:translateY(120%);transition:transform .3s;max-width:320px;line-height:1.4;}
+.toast.show{transform:translateY(0);}
+
+/* ─── UTILITY ─── */
+.divider{display:flex;align-items:center;gap:.8rem;margin:1rem 0;color:var(--slate-l);font-size:.78rem;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.text-center{text-align:center;}
+.text-sm{font-size:.8rem;color:var(--slate-l);}
+.link{color:var(--indigo);cursor:pointer;font-weight:500;text-decoration:none;}
+.link:hover{text-decoration:underline;}
+.gap-row{display:flex;gap:.6rem;align-items:center;}
+.w100{width:100%;}
+.mt1{margin-top:1rem;}
+.mb1{margin-bottom:1rem;}
+.empty{text-align:center;padding:3rem 1rem;color:var(--slate-l);}
+.empty .ei{font-size:2.5rem;margin-bottom:.8rem;}
+.section-tag{display:inline-flex;align-items:center;gap:.4rem;background:var(--indigo-l);color:var(--indigo);font-size:.75rem;font-weight:600;padding:.25rem .75rem;border-radius:999px;margin-bottom:.6rem;}
+.alert{padding:.8rem 1rem;border-radius:9px;font-size:.83rem;margin-bottom:1rem;}
+.alert-info{background:var(--indigo-l);color:var(--indigo);border:1px solid var(--indigo-m);}
+.alert-success{background:var(--success-l);color:var(--success);border:1px solid #86efac;}
+
+@media(max-width:700px){
+  .frow{grid-template-columns:1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .acct-cards{grid-template-columns:1fr;}
+  .cand-layout{flex-direction:column;}
+  .sidebar{width:100%;height:auto;position:static;}
+  .chat-list{width:100%;}
+  .chat-layout{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ SCREEN: LANDING ═══════════════════════════ -->
+<div id="screen-landing" class="screen active">
+
+  <nav class="ln">
+    <div class="logo">Talen<span>Afrik</span></div>
+    <div class="ln-btns">
+      <button class="btn btn-ghost" onclick="openModal('loginModal')">Se connecter</button>
+      <button class="btn btn-indigo" onclick="openModal('registerModal')">Créer un compte</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-chip">Nouveau — La plateforme emploi & talents africaine</div>
+    <h1>Trouve ton prochain job<br>en <span class="hl">Afrique francophone</span></h1>
+    <p>Cherche un emploi, postule en un clic — ou vends tes services en tant qu'artisan et commerçant.</p>
+
+    <div style="max-width:720px;margin:2rem auto 1.5rem;">
+      <div class="search-wrap">
+        <div class="search-row">
+          <div class="sf" style="flex:2">
+            <span class="si">🔍</span>
+            <input type="text" id="sk" placeholder="Poste, compétence, entreprise..." oninput="filterJobs()">
+          </div>
+          <div class="sf" style="flex:1.2">
+            <span class="si">📍</span>
+            <input type="text" id="sc" placeholder="Ville, pays..." oninput="filterJobs()">
+          </div>
+          <select class="ss" id="ss" onchange="filterJobs()">
+            <option value="">Tous secteurs</option>
+            <option>Tech & Digital</option><option>Commerce</option>
+            <option>Éducation</option><option>Santé</option>
+            <option>BTP & Artisanat</option><option>Transport</option>
+            <option>Finance</option><option>Agriculture</option>
+          </select>
+          <button class="btn-search" onclick="filterJobs()">Rechercher →</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;">
+      <span style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.55);font-size:.77rem;padding:.28rem .8rem;border-radius:999px;cursor:pointer;" onclick="qs('Développeur')">Développeur</span>
+      <span style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.55);font-size:.77rem;padding:.28rem .8rem;border-radius:999px;cursor:pointer;" onclick="qs('Comptable')">Comptable</span>
+      <span style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.55);font-size:.77rem;padding:.28rem .8rem;border-radius:999px;cursor:pointer;" onclick="qs('Commercial')">Commercial</span>
+      <span style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.55);font-size:.77rem;padding:.28rem .8rem;border-radius:999px;cursor:pointer;" onclick="qs('Designer')">Designer</span>
+      <span style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.55);font-size:.77rem;padding:.28rem .8rem;border-radius:999px;cursor:pointer;" onclick="qs('Logistique')">Logistique</span>
+    </div>
+    <div class="hero-sub" style="margin-top:1.5rem;">🔒 Gratuit pour les candidats · Compte partenaire à partir de 1$/mois</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="cntOffers">247</div><div class="stat-l">Offres actives</div></div>
+    <div class="stat"><div class="stat-n">1 840</div><div class="stat-l">Candidats inscrits</div></div>
+    <div class="stat"><div class="stat-n">312</div><div class="stat-l">Entreprises</div></div>
+    <div class="stat"><div class="stat-n">14</div><div class="stat-l">Pays couverts</div></div>
+  </div>
+
+  <div class="board">
+    <div class="board-hdr">
+      <div class="board-title">Offres récentes</div>
+      <div class="board-count" id="rc">247 offres</div>
+    </div>
+    <div class="filters">
+      <button class="fb on" onclick="setF('tous',this)">Tous</button>
+      <button class="fb" onclick="setF('CDI',this)">CDI</button>
+      <button class="fb" onclick="setF('CDD',this)">CDD</button>
+      <button class="fb" onclick="setF('Freelance',this)">Freelance</button>
+      <button class="fb" onclick="setF('Stage',this)">Stage</button>
+      <button class="fb" onclick="setF('Mission',this)">Mission</button>
+    </div>
+    <div class="jobs-grid" id="jobsGrid"></div>
+  </div>
+
+  <div class="svc-section">
+    <div class="svc-inner">
+      <div class="svc-hdr">
+        <div class="svc-title">Artisans & Petits commerces</div>
+        <span class="link" style="color:rgba(255,255,255,.5);font-size:.82rem;" onclick="gotoServices()">Voir tous →</span>
+      </div>
+      <p style="color:rgba(255,255,255,.4);font-size:.83rem;">Trouvez un prestataire, achetez un service à prix fixe — paiement mobile money disponible.</p>
+      <div class="svc-grid" id="svcCards"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════ SCREEN: CANDIDATE DASHBOARD ═══════════════════════════ -->
+<div id="screen-cand" class="screen">
+  <nav class="ln">
+    <div class="logo">Talen<span>Afrik</span></div>
+    <div style="display:flex;align-items:center;gap:.8rem;">
+      <span style="font-size:.82rem;color:var(--slate-l);">Bonjour, <strong id="candName">Moussa</strong></span>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+    </div>
+  </nav>
+  <div class="cand-layout">
+    <aside class="sidebar">
+      <div class="sb-user">
+        <div class="sb-avatar" id="candAv">MK</div>
+        <div class="sb-name" id="candNameSb">Moussa Koné</div>
+        <div class="sb-role">Candidat</div>
+        <span class="sb-badge sb-badge-free">Compte gratuit</span>
+      </div>
+      <ul class="sb-nav">
+        <li><a class="on" onclick="showPanel('pDashboard')" href="#"><span class="ni">🏠</span> Tableau de bord</a></li>
+        <li><a onclick="showPanel('pJobs')" href="#"><span class="ni">💼</span> Offres d'emploi</a></li>
+        <li><a onclick="showPanel('pApplications')" href="#"><span class="ni">📋</span> Mes candidatures</a></li>
+        <li><a onclick="showPanel('pMessages')" href="#"><span class="ni">💬</span> Messages <span id="unreadBadge" style="background:var(--rose);color:#fff;font-size:.65rem;padding:.1rem .4rem;border-radius:999px;margin-left:.3rem;">2</span></a></li>
+        <li><a onclick="showPanel('pProfile')" href="#"><span class="ni">👤</span> Mon profil & CV</a></li>
+        <li><a onclick="showPanel('pServices')" href="#"><span class="ni">🔧</span> Services & Talents</a></li>
+      </ul>
+      <div class="sb-sep">Mon compte</div>
+      <ul class="sb-nav">
+        <li><a onclick="openModal('upgradeModal')" href="#"><span class="ni">⭐</span> Passer partenaire</a></li>
+        <li><a onclick="logout()" href="#"><span class="ni">↩</span> Déconnexion</a></li>
+      </ul>
+    </aside>
+    <main class="main-content">
+
+      <!-- PANEL: Dashboard -->
+      <div id="pDashboard" class="dpanel on">
+        <div class="dp-hdr">
+          <h2>Tableau de bord</h2>
+          <p>Bienvenue sur TalenAfrik — voici un résumé de votre activité.</p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="met-val" style="color:var(--indigo);">3</div><div class="met-lbl">Candidatures envoyées</div><div class="met-chg chg-up">+1 cette semaine</div></div>
+          <div class="metric"><div class="met-val" style="color:var(--teal);">1</div><div class="met-lbl">Entretien planifié</div></div>
+          <div class="metric"><div class="met-val" style="color:var(--amber);">12</div><div class="met-lbl">Offres sauvegardées</div></div>
+          <div class="metric"><div class="met-val" style="color:var(--rose);">2</div><div class="met-lbl">Messages non lus</div></div>
+        </div>
+        <div class="alert alert-info">💡 Complétez votre profil et ajoutez votre CV pour augmenter vos chances de +60%.</div>
+        <div class="board-title" style="margin-bottom:1rem;">Offres recommandées pour vous</div>
+        <div class="jobs-grid" id="recommJobs"></div>
+      </div>
+
+      <!-- PANEL: Jobs -->
+      <div id="pJobs" class="dpanel">
+        <div class="dp-hdr">
+          <h2>Offres d'emploi</h2>
+          <p>Parcourez toutes les offres disponibles et postulez.</p>
+        </div>
+        <div class="filters" style="margin-bottom:1.2rem;">
+          <button class="fb on" onclick="setDashF('tous',this)">Tous</button>
+          <button class="fb" onclick="setDashF('CDI',this)">CDI</button>
+          <button class="fb" onclick="setDashF('CDD',this)">CDD</button>
+          <button class="fb" onclick="setDashF('Freelance',this)">Freelance</button>
+          <button class="fb" onclick="setDashF('Stage',this)">Stage</button>
+        </div>
+        <div class="jobs-grid" id="dashJobsGrid"></div>
+      </div>
+
+      <!-- PANEL: Applications -->
+      <div id="pApplications" class="dpanel">
+        <div class="dp-hdr"><h2>Mes candidatures</h2><p>Suivez l'état de toutes vos candidatures.</p></div>
+        <div class="table-wrap">
+          <div class="table-hdr"><h3>Candidatures récentes</h3><span class="text-sm">3 candidatures</span></div>
+          <table>
+            <thead><tr><th>Poste</th><th>Entreprise</th><th>Ville</th><th>Date</th><th>Statut</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:500;">Développeur React</td><td>TechSénégal</td><td>Dakar</td><td>Il y a 2j</td><td><span class="status st-review">En cours</span></td><td><button class="btn btn-ghost btn-sm" onclick="showPanel('pMessages')">💬 Discuter</button></td></tr>
+              <tr><td style="font-weight:500;">Designer UX/UI</td><td>Agence Créa+</td><td>Dakar</td><td>Il y a 5j</td><td><span class="status st-pending">En attente</span></td><td><button class="btn btn-ghost btn-sm">Voir</button></td></tr>
+              <tr><td style="font-weight:500;">Comptable junior</td><td>Groupe Bolloré</td><td>Cotonou</td><td>Il y a 8j</td><td><span class="status st-accept">✓ Accepté</span></td><td><button class="btn btn-ghost btn-sm" onclick="showPanel('pMessages')">💬 Discuter</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PANEL: Messages -->
+      <div id="pMessages" class="dpanel">
+        <div class="dp-hdr"><h2>Messages</h2><p>Communiquez avec les recruteurs.</p></div>
+        <div class="chat-layout">
+          <div class="chat-list">
+            <div class="chat-list-hdr">Conversations</div>
+            <div class="chat-item on" onclick="openChat('TechSénégal','TS','#3D52D5','#EEF0FC')">
+              <div class="ci-av" style="background:var(--indigo-l);color:var(--indigo);">TS</div>
+              <div class="ci-info">
+                <div class="ci-name">TechSénégal — RH</div>
+                <div class="ci-last">Merci pour votre candidature...</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;">
+                <div class="ci-time">14:32</div>
+                <div class="ci-unread">2</div>
+              </div>
+            </div>
+            <div class="chat-item" onclick="openChat('Groupe Bolloré','GB','#0E9F8A','#E0F5F2')">
+              <div class="ci-av" style="background:var(--teal-l);color:var(--teal);">GB</div>
+              <div class="ci-info">
+                <div class="ci-name">Groupe Bolloré RH</div>
+                <div class="ci-last">Félicitations ! Votre profil...</div>
+              </div>
+              <div class="ci-time">Hier</div>
+            </div>
+          </div>
+          <div class="chat-window">
+            <div class="chat-win-hdr">
+              <div class="cw-avatar" id="cwAv" style="background:var(--indigo-l);color:var(--indigo);">TS</div>
+              <div>
+                <div class="cw-name" id="cwName">TechSénégal — RH</div>
+                <div class="cw-status">● En ligne</div>
+              </div>
+            </div>
+            <div class="chat-messages" id="chatMsgs">
+              <div class="msg msg-in">
+                <div class="msg-sender">TechSénégal RH</div>
+                Bonjour ! Merci pour votre candidature au poste de Développeur React. Nous avons bien reçu votre dossier et nous l'examinons actuellement.
+                <div class="msg-time">14:28</div>
+              </div>
+              <div class="msg msg-in">
+                <div class="msg-sender">TechSénégal RH</div>
+                Pourriez-vous nous préciser votre disponibilité pour un entretien la semaine prochaine ?
+                <div class="msg-time">14:30</div>
+              </div>
+              <div class="msg msg-out">
+                Bonjour, merci pour votre retour ! Je suis disponible du lundi au vendredi, de préférence en matinée.
+                <div class="msg-time">14:35</div>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <div class="quick-replies">
+                <span class="qr" onclick="sendQR(this)">Je suis disponible cette semaine</span>
+                <span class="qr" onclick="sendQR(this)">Pouvez-vous me préciser les détails ?</span>
+                <span class="qr" onclick="sendQR(this)">Merci pour votre retour !</span>
+                <span class="qr" onclick="sendQR(this)">Je confirme mon intérêt</span>
+              </div>
+              <div class="chat-input-row">
+                <input type="text" class="chat-input" id="chatIn" placeholder="Écrivez votre message..." onkeydown="if(event.key==='Enter')sendMsg()">
+                <button class="btn-send" onclick="sendMsg()">Envoyer →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Profile -->
+      <div id="pProfile" class="dpanel">
+        <div class="dp-hdr"><h2>Mon profil & CV</h2><p>Complétez votre profil pour être visible des recruteurs.</p></div>
+        <div class="profile-card">
+          <div class="profile-top">
+            <div class="profile-av" id="profAv" style="background:var(--indigo-l);color:var(--indigo);">MK</div>
+            <div style="flex:1">
+              <div class="profile-name" id="profName">Moussa Koné</div>
+              <div class="profile-title" id="profTitle">Développeur Web — Dakar, Sénégal</div>
+              <div class="profile-tags">
+                <span class="tag t-blue">React</span>
+                <span class="tag t-blue">Node.js</span>
+                <span class="tag t-teal">3 ans d'exp.</span>
+              </div>
+            </div>
+            <button class="btn btn-outline-indigo btn-sm" onclick="openModal('editProfileModal')">Modifier</button>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:1rem;">
+            <div style="font-weight:600;font-size:.85rem;margin-bottom:.6rem;">Compétences</div>
+            <div class="skills-wrap" id="skillsWrap">
+              <span class="skill-tag">JavaScript</span><span class="skill-tag">React</span>
+              <span class="skill-tag">Node.js</span><span class="skill-tag">PostgreSQL</span>
+              <span class="skill-tag">Git</span>
+            </div>
+          </div>
+        </div>
+        <div class="profile-card">
+          <div style="font-weight:600;font-size:.88rem;margin-bottom:1rem;">📄 CV / Portfolio</div>
+          <div class="resume-upload" id="resumeZone" onclick="handleResumeUpload()">
+            <div class="icon">📎</div>
+            <p><strong>Cliquez pour ajouter votre CV</strong></p>
+            <p>PDF, DOCX ou lien portfolio — visible par les recruteurs</p>
+          </div>
+          <div class="fhint" style="margin-top:.6rem;">Votre CV sera partagé automatiquement lors de vos candidatures.</div>
+        </div>
+      </div>
+
+      <!-- PANEL: Services -->
+      <div id="pServices" class="dpanel">
+        <div class="dp-hdr"><h2>Services & Talents</h2><p>Trouvez un artisan ou un prestataire de service.</p></div>
+        <div class="jobs-grid" id="servicesGridDash"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ SCREEN: EMPLOYER DASHBOARD ═══════════════════════════ -->
+<div id="screen-emp" class="screen">
+  <nav class="ln">
+    <div class="logo">Talen<span>Afrik</span> <span style="font-size:.65rem;background:var(--teal-l);color:var(--teal);padding:.1rem .5rem;border-radius:4px;font-weight:700;margin-left:.3rem;">PARTENAIRE</span></div>
+    <div style="display:flex;align-items:center;gap:.8rem;">
+      <span style="font-size:.82rem;color:var(--slate-l);">Bonjour, <strong id="empName">TechSénégal</strong></span>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+    </div>
+  </nav>
+  <div class="cand-layout">
+    <aside class="sidebar">
+      <div class="sb-user">
+        <div class="sb-avatar" id="empAv" style="background:var(--teal-l);color:var(--teal);">TS</div>
+        <div class="sb-name" id="empNameSb">TechSénégal</div>
+        <div class="sb-role">Compte partenaire</div>
+        <span class="sb-badge sb-badge-biz">Plan Business 5$/mois</span>
+      </div>
+      <ul class="sb-nav">
+        <li><a class="on" onclick="showEmpPanel('eDashboard')" href="#"><span class="ni">🏠</span> Tableau de bord</a></li>
+        <li><a onclick="showEmpPanel('eOffers')" href="#"><span class="ni">📋</span> Mes offres</a></li>
+        <li><a onclick="showEmpPanel('eCandidates')" href="#"><span class="ni">👥</span> Candidatures reçues</a></li>
+        <li><a onclick="showEmpPanel('eMessages')" href="#"><span class="ni">💬</span> Messages <span style="background:var(--rose);color:#fff;font-size:.65rem;padding:.1rem .4rem;border-radius:999px;margin-left:.3rem;">3</span></a></li>
+        <li><a onclick="openModal('postJobModal')" href="#"><span class="ni">➕</span> Publier une offre</a></li>
+      </ul>
+      <div class="sb-sep">Compte</div>
+      <ul class="sb-nav">
+        <li><a onclick="showEmpPanel('eBilling')" href="#"><span class="ni">💳</span> Facturation</a></li>
+        <li><a onclick="logout()" href="#"><span class="ni">↩</span> Déconnexion</a></li>
+      </ul>
+    </aside>
+    <main class="main-content">
+
+      <!-- PANEL: Emp Dashboard -->
+      <div id="eDashboard" class="dpanel on">
+        <div class="dp-hdr"><h2>Tableau de bord partenaire</h2><p>Gérez vos offres et vos candidatures.</p></div>
+        <div class="metrics">
+          <div class="metric"><div class="met-val" style="color:var(--indigo);">2</div><div class="met-lbl">Offres actives</div></div>
+          <div class="metric"><div class="met-val" style="color:var(--teal);">18</div><div class="met-lbl">Candidatures reçues</div><div class="met-chg chg-up">+5 cette semaine</div></div>
+          <div class="metric"><div class="met-val" style="color:var(--amber);">3</div><div class="met-lbl">Entretiens planifiés</div></div>
+          <div class="metric"><div class="met-val" style="color:var(--rose);">3</div><div class="met-lbl">Messages non lus</div></div>
+        </div>
+        <div class="alert alert-success">✅ Votre abonnement Business est actif jusqu'au 23 mai 2026.</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <div class="board-title">Mes offres actives</div>
+          <button class="btn btn-teal btn-sm" onclick="openModal('postJobModal')">+ Publier une offre</button>
+        </div>
+        <div id="empOffersMini"></div>
+      </div>
+
+      <!-- PANEL: Offers -->
+      <div id="eOffers" class="dpanel">
+        <div class="dp-hdr">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div><h2>Mes offres</h2><p>Gérez vos annonces publiées.</p></div>
+            <button class="btn btn-teal" onclick="openModal('postJobModal')">+ Nouvelle offre</button>
+          </div>
+        </div>
+        <div id="empOffersAll"></div>
+      </div>
+
+      <!-- PANEL: Candidates -->
+      <div id="eCandidates" class="dpanel">
+        <div class="dp-hdr"><h2>Candidatures reçues</h2><p>Consultez les profils et communicquez avec les candidats.</p></div>
+        <div id="applicantsList"></div>
+      </div>
+
+      <!-- PANEL: Emp Messages -->
+      <div id="eMessages" class="dpanel">
+        <div class="dp-hdr"><h2>Messages</h2><p>Communiquez avec vos candidats.</p></div>
+        <div class="chat-layout">
+          <div class="chat-list">
+            <div class="chat-list-hdr">Candidats</div>
+            <div class="chat-item on" onclick="openEmpChat('Moussa Koné','MK','#3D52D5','#EEF0FC')">
+              <div class="ci-av" style="background:var(--indigo-l);color:var(--indigo);">MK</div>
+              <div class="ci-info"><div class="ci-name">Moussa Koné</div><div class="ci-last">Je suis disponible cette semaine</div></div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;">
+                <div class="ci-time">14:35</div>
+                <div class="ci-unread">1</div>
+              </div>
+            </div>
+            <div class="chat-item" onclick="openEmpChat('Awa Diallo','AD','#0E9F8A','#E0F5F2')">
+              <div class="ci-av" style="background:var(--teal-l);color:var(--teal);">AD</div>
+              <div class="ci-info"><div class="ci-name">Awa Diallo</div><div class="ci-last">Merci beaucoup !</div></div>
+              <div class="ci-time">10:20</div>
+            </div>
+            <div class="chat-item" onclick="openEmpChat('Kofi Mensah','KM','#E85B7A','#FDEEF2')">
+              <div class="ci-av" style="background:var(--rose-l);color:var(--rose);">KM</div>
+              <div class="ci-info"><div class="ci-name">Kofi Mensah</div><div class="ci-last">Bonjour, j'ai une question sur...</div></div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;">
+                <div class="ci-time">Hier</div>
+                <div class="ci-unread">2</div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-window">
+            <div class="chat-win-hdr">
+              <div class="cw-avatar" id="empCwAv" style="background:var(--indigo-l);color:var(--indigo);">MK</div>
+              <div><div class="cw-name" id="empCwName">Moussa Koné</div><div class="cw-status">● En ligne · Candidat — Développeur React</div></div>
+            </div>
+            <div class="chat-messages" id="empChatMsgs">
+              <div class="msg msg-out">
+                Bonjour Moussa ! Merci pour votre candidature au poste de Développeur React. Nous avons bien reçu votre dossier.
+                <div class="msg-time">14:28</div>
+              </div>
+              <div class="msg msg-out">
+                Pourriez-vous nous préciser votre disponibilité pour un entretien la semaine prochaine ?
+                <div class="msg-time">14:30</div>
+              </div>
+              <div class="msg msg-in">
+                <div class="msg-sender">Moussa Koné</div>
+                Je suis disponible cette semaine du lundi au vendredi, de préférence en matinée.
+                <div class="msg-time">14:35</div>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <div class="quick-replies">
+                <span class="qr" onclick="sendEmpQR(this)">Parfait, nous vous contactons demain</span>
+                <span class="qr" onclick="sendEmpQR(this)">Entretien fixé pour lundi 9h</span>
+                <span class="qr" onclick="sendEmpQR(this)">Votre profil est retenu !</span>
+                <span class="qr" onclick="sendEmpQR(this)">Pouvez-vous envoyer votre CV ?</span>
+              </div>
+              <div class="chat-input-row">
+                <input type="text" class="chat-input" id="empChatIn" placeholder="Écrivez votre message..." onkeydown="if(event.key==='Enter')sendEmpMsg()">
+                <button class="btn-send" onclick="sendEmpMsg()">Envoyer →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Billing -->
+      <div id="eBilling" class="dpanel">
+        <div class="dp-hdr"><h2>Facturation</h2><p>Gérez votre abonnement et vos paiements.</p></div>
+        <div class="profile-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+            <div>
+              <div style="font-weight:600;">Plan Business</div>
+              <div class="text-sm">5$/mois · Actif jusqu'au 23 mai 2026</div>
+            </div>
+            <span class="status st-accept">✓ Actif</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Description</th><th>Méthode</th><th>Montant</th></tr></thead>
+              <tbody>
+                <tr><td>23 avr. 2026</td><td>Abonnement Business — mai 2026</td><td>Wave</td><td style="font-weight:600;color:var(--teal);">5,00 $</td></tr>
+                <tr><td>23 mars 2026</td><td>Abonnement Business — avr. 2026</td><td>Wave</td><td style="font-weight:600;color:var(--teal);">5,00 $</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ MODALS ═══════════════════════════ -->
+
+<!-- LOGIN -->
+<div class="overlay" id="loginModal">
+  <div class="modal modal-sm">
+    <button class="mclose" onclick="closeModal('loginModal')">✕</button>
+    <div class="mhdr"><h2>Se connecter</h2><p>Accédez à votre espace TalenAfrik</p></div>
+    <div class="mbody">
+      <div class="auth-tabs">
+        <div class="auth-tab on" onclick="setAuthTab('candidate',this)">Candidat</div>
+        <div class="auth-tab" onclick="setAuthTab('employer',this)">Partenaire / Entreprise</div>
+      </div>
+      <div id="loginCandForm">
+        <div class="fg"><label class="fl">Téléphone ou email</label><input class="fi" id="loginEmail" placeholder="+221 77... ou email@..."></div>
+        <div class="fg"><label class="fl">Mot de passe</label><input class="fi" type="password" id="loginPwd" placeholder="••••••••"></div>
+        <button class="btn btn-indigo w100" style="margin-top:.5rem;" onclick="doLogin('candidate')">Se connecter</button>
+        <div class="text-center mt1 text-sm">Pas de compte ? <span class="link" onclick="closeModal('loginModal');openModal('registerModal')">Créer un compte gratuit</span></div>
+      </div>
+      <div id="loginEmpForm" style="display:none;">
+        <div class="fg"><label class="fl">Email professionnel</label><input class="fi" placeholder="contact@entreprise.com"></div>
+        <div class="fg"><label class="fl">Mot de passe</label><input class="fi" type="password" placeholder="••••••••"></div>
+        <button class="btn btn-teal w100" style="margin-top:.5rem;" onclick="doLogin('employer')">Accéder à mon espace partenaire</button>
+        <div class="text-center mt1 text-sm">Pas encore partenaire ? <span class="link" onclick="closeModal('loginModal');openModal('registerModal')">Créer un compte partenaire</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="overlay" id="registerModal">
+  <div class="modal modal-md">
+    <button class="mclose" onclick="closeModal('registerModal')">✕</button>
+    <div class="mhdr"><h2>Créer un compte</h2><p>Choisissez le type de compte qui vous correspond</p></div>
+    <div class="mbody">
+      <div id="regStep1">
+        <div class="acct-cards">
+          <div class="acct-card sel" id="acctCand" onclick="selectAcct('candidate')">
+            <div class="acct-icon">🎓</div>
+            <div class="acct-name">Compte candidat</div>
+            <div class="acct-sub">Je cherche un emploi ou une opportunité professionnelle</div>
+            <div class="acct-price">100% Gratuit</div>
+          </div>
+          <div class="acct-card" id="acctBiz" onclick="selectAcct('business')">
+            <div class="acct-icon">🏢</div>
+            <div class="acct-name">Compte partenaire</div>
+            <div class="acct-sub">Je recrute, publie des offres ou vends mes services en tant que commerçant</div>
+            <div class="acct-price">À partir de 1$/mois</div>
+          </div>
+        </div>
+        <div id="bizExtra" style="display:none;" class="mt1">
+          <div style="font-size:.82rem;font-weight:600;margin-bottom:.6rem;color:var(--slate-m);">Type de compte partenaire</div>
+          <div class="acct-cards" style="grid-template-columns:1fr 1fr 1fr;">
+            <div class="acct-card sel" id="bizTypeEmployer" onclick="selectBizType('employer')">
+              <div class="acct-icon">🏢</div><div class="acct-name" style="font-size:.85rem;">Entreprise / Recruteur</div>
+              <div class="acct-sub">Post offres d'emploi</div>
+              <div class="acct-price">dès 3$/post</div>
+            </div>
+            <div class="acct-card" id="bizTypeService" onclick="selectBizType('service')">
+              <div class="acct-icon">🔧</div><div class="acct-name" style="font-size:.85rem;">Artisan / Commerce</div>
+              <div class="acct-sub">Vends tes services</div>
+              <div class="acct-price">1$/mois</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-indigo w100 mt1" onclick="goRegStep2()">Continuer →</button>
+      </div>
+      <div id="regStep2" style="display:none;">
+        <div class="frow">
+          <div class="fg"><label class="fl">Prénom <span class="req">*</span></label><input class="fi" id="regFname" placeholder="Votre prénom"></div>
+          <div class="fg"><label class="fl">Nom <span class="req">*</span></label><input class="fi" id="regLname" placeholder="Votre nom"></div>
+        </div>
+        <div class="fg"><label class="fl" id="regEmailLabel">Email <span class="req">*</span></label><input class="fi" id="regEmail" placeholder="email@..."></div>
+        <div class="fg"><label class="fl">Téléphone / WhatsApp <span class="req">*</span></label><input class="fi" id="regPhone" placeholder="+221 77 000 00 00"></div>
+        <div class="fg" id="regCityFg"><label class="fl">Ville <span class="req">*</span></label><input class="fi" id="regCity" placeholder="Dakar, Abidjan..."></div>
+        <div class="fg" id="regCompanyFg" style="display:none;"><label class="fl">Nom de l'entreprise / commerce <span class="req">*</span></label><input class="fi" id="regCompany" placeholder="Nom de votre structure"></div>
+        <div class="fg"><label class="fl">Mot de passe <span class="req">*</span></label><input class="fi" type="password" id="regPwd" placeholder="Minimum 8 caractères"></div>
+        <div style="display:flex;gap:.6rem;margin-top:.5rem;">
+          <button class="btn btn-ghost" onclick="backRegStep1()">← Retour</button>
+          <button class="btn btn-indigo" style="flex:1;" onclick="goRegStep3()">Continuer →</button>
+        </div>
+      </div>
+      <div id="regStep3" style="display:none;">
+        <div id="pricingStep"></div>
+        <div style="display:flex;gap:.6rem;margin-top:1rem;">
+          <button class="btn btn-ghost" onclick="backRegStep2()">← Retour</button>
+          <button class="btn btn-indigo" style="flex:1;" id="regPayBtn" onclick="goRegStep4()">Continuer vers le paiement →</button>
+        </div>
+      </div>
+      <div id="regStep4" style="display:none;">
+        <div style="text-align:center;margin-bottom:1rem;">
+          <div style="font-weight:600;font-size:.95rem;margin-bottom:.3rem;">Choisissez votre méthode de paiement</div>
+          <div class="text-sm">Disponibles en Afrique francophone</div>
+        </div>
+        <div class="pay-methods">
+          <div class="pay-card sel" onclick="selPay(this)"><div class="pay-icon">📱</div><div class="pay-name">Wave</div><div class="pay-sub">Sénégal, CI</div></div>
+          <div class="pay-card" onclick="selPay(this)"><div class="pay-icon">📱</div><div class="pay-name">Orange Money</div><div class="pay-sub">8 pays</div></div>
+          <div class="pay-card" onclick="selPay(this)"><div class="pay-icon">📱</div><div class="pay-name">MTN MoMo</div><div class="pay-sub">CI, Ghana...</div></div>
+          <div class="pay-card" onclick="selPay(this)"><div class="pay-icon">💳</div><div class="pay-name">CinetPay</div><div class="pay-sub">Carte, mobile</div></div>
+          <div class="pay-card" onclick="selPay(this)"><div class="pay-icon">💳</div><div class="pay-name">Flutterwave</div><div class="pay-sub">Toute l'Afrique</div></div>
+          <div class="pay-card" onclick="selPay(this)"><div class="pay-icon">💳</div><div class="pay-name">PayDunya</div><div class="pay-sub">Afrique de l'Ouest</div></div>
+        </div>
+        <div class="fg mt1"><label class="fl">Numéro de téléphone mobile money</label><input class="fi" placeholder="+221 77 000 00 00"></div>
+        <div style="display:flex;gap:.6rem;margin-top:.5rem;">
+          <button class="btn btn-ghost" onclick="backRegStep3()">← Retour</button>
+          <button class="btn btn-teal" style="flex:1;" onclick="completeReg()">Confirmer et payer →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APPLY MODAL (requires login) -->
+<div class="overlay" id="applyModal">
+  <div class="modal modal-md">
+    <button class="mclose" onclick="closeModal('applyModal')">✕</button>
+    <div class="mhdr"><h2>Postuler à l'offre</h2><p id="applyJobTitle">Développeur React — TechSénégal</p></div>
+    <div class="mbody">
+      <div class="alert alert-info" style="margin-bottom:1rem;">📄 Votre CV enregistré sera joint automatiquement à cette candidature.</div>
+      <div class="fg"><label class="fl">Lettre de motivation <span class="req">*</span></label><textarea class="fta" id="applyLetter" placeholder="Pourquoi êtes-vous le bon candidat ? Présentez votre expérience en lien avec le poste..."></textarea></div>
+      <div class="fg"><label class="fl">Disponibilité</label>
+        <select class="fsel"><option>Immédiatement</option><option>Dans 2 semaines</option><option>Dans 1 mois</option><option>À discuter</option></select>
+      </div>
+      <div class="fg"><label class="fl">Lien LinkedIn / Portfolio (optionnel)</label><input class="fi" placeholder="https://linkedin.com/in/..."></div>
+    </div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('applyModal')">Annuler</button>
+      <button class="btn btn-indigo" onclick="submitApply()">Envoyer ma candidature →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MUST LOGIN MODAL -->
+<div class="overlay" id="mustLoginModal">
+  <div class="modal modal-sm">
+    <button class="mclose" onclick="closeModal('mustLoginModal')">✕</button>
+    <div class="mbody" style="text-align:center;padding:2rem 1.5rem;">
+      <div style="font-size:3rem;margin-bottom:1rem;">🔒</div>
+      <h2 style="font-family:'Clash Display',sans-serif;font-size:1.2rem;margin-bottom:.5rem;">Connexion requise</h2>
+      <p class="text-sm" style="margin-bottom:1.5rem;line-height:1.7;">Pour postuler à cette offre, vous devez être connecté. Créez un compte gratuit en moins d'une minute.</p>
+      <div style="display:flex;flex-direction:column;gap:.7rem;">
+        <button class="btn btn-indigo w100" onclick="closeModal('mustLoginModal');openModal('registerModal')">Créer un compte gratuit</button>
+        <button class="btn btn-ghost w100" onclick="closeModal('mustLoginModal');openModal('loginModal')">Déjà un compte ? Se connecter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POST JOB MODAL -->
+<div class="overlay" id="postJobModal">
+  <div class="modal modal-lg">
+    <button class="mclose" onclick="closeModal('postJobModal')">✕</button>
+    <div class="mhdr"><h2>Publier une offre d'emploi</h2><p>Votre annonce sera visible par des milliers de candidats</p></div>
+    <div class="mbody">
+      <div class="fg"><label class="fl">Intitulé du poste <span class="req">*</span></label><input class="fi" id="pjTitle" placeholder="Ex: Développeur React Junior"></div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Secteur <span class="req">*</span></label>
+          <select class="fsel" id="pjSector"><option value="">Choisir</option><option>Tech & Digital</option><option>Commerce</option><option>Éducation</option><option>Santé</option><option>BTP & Artisanat</option><option>Finance</option></select></div>
+        <div class="fg"><label class="fl">Ville <span class="req">*</span></label><input class="fi" id="pjCity" placeholder="Dakar, Abidjan..."></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Type de contrat <span class="req">*</span></label>
+          <select class="fsel" id="pjType"><option>CDI</option><option>CDD</option><option>Freelance</option><option>Stage</option><option>Mission</option></select></div>
+        <div class="fg"><label class="fl">Rémunération</label><input class="fi" id="pjSalary" placeholder="Ex: 300 000 FCFA/mois"></div>
+      </div>
+      <div class="fg"><label class="fl">Description du poste <span class="req">*</span></label><textarea class="fta" id="pjDesc" placeholder="Missions, responsabilités, contexte..."></textarea></div>
+      <div class="fg"><label class="fl">Profil recherché</label><textarea class="fta" id="pjProfile" placeholder="Compétences, expérience, diplômes..." style="min-height:80px;"></textarea></div>
+      <div class="alert alert-info mt1">💳 Publication : 3$ par offre (ou inclus dans votre abonnement mensuel).</div>
+    </div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('postJobModal')">Annuler</button>
+      <button class="btn btn-teal" onclick="publishEmpJob()">Publier l'offre →</button>
+    </div>
+  </div>
+</div>
+
+<!-- UPGRADE MODAL -->
+<div class="overlay" id="upgradeModal">
+  <div class="modal modal-md">
+    <button class="mclose" onclick="closeModal('upgradeModal')">✕</button>
+    <div class="mhdr"><h2>Passer au compte partenaire</h2><p>Recrutez ou vendez vos services sur TalenAfrik</p></div>
+    <div class="mbody">
+      <div class="pricing-grid">
+        <div class="price-card sel" id="pc1" onclick="selPlan(this,'pc1')">
+          <div class="pc-name">Post unique</div>
+          <div class="pc-price">3$<span>/offre</span></div>
+          <ul class="pc-features"><li>1 offre d'emploi</li><li>30 jours de visibilité</li><li>Candidatures illimitées</li></ul>
+        </div>
+        <div class="price-card pop" id="pc2" onclick="selPlan(this,'pc2')">
+          <div class="pc-badge">⭐ Populaire</div>
+          <div class="pc-name">Business</div>
+          <div class="pc-price">5$<span>/mois</span></div>
+          <ul class="pc-features"><li>Offres illimitées</li><li>Dashboard recruteur</li><li>Chat avec candidats</li><li>Accès CV complets</li></ul>
+        </div>
+        <div class="price-card" id="pc3" onclick="selPlan(this,'pc3')">
+          <div class="pc-name">Artisan / Commerce</div>
+          <div class="pc-price">1$<span>/mois</span></div>
+          <ul class="pc-features"><li>Page prestataire</li><li>1 service à prix fixe</li><li>Géolocalisation</li><li>Chat client</li></ul>
+        </div>
+      </div>
+      <div class="pay-methods mt1">
+        <div class="pay-card sel" onclick="selPay(this)"><div class="pay-icon">📱</div><div class="pay-name">Wave</div></div>
+        <div class="pay-card" onclick="selPay(this)"><div class="pay-icon">📱</div><div class="pay-name">Orange Money</div></div>
+        <div class="pay-card" onclick="selPay(this)"><div class="pay-icon">📱</div><div class="pay-name">MTN MoMo</div></div>
+        <div class="pay-card" onclick="selPay(this)"><div class="pay-icon">💳</div><div class="pay-name">Flutterwave</div></div>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('upgradeModal')">Annuler</button>
+      <button class="btn btn-teal" onclick="closeModal('upgradeModal');showToast('✅ Abonnement activé ! Bienvenue dans l\'espace partenaire.')">Souscrire maintenant →</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PROFILE -->
+<div class="overlay" id="editProfileModal">
+  <div class="modal modal-md">
+    <button class="mclose" onclick="closeModal('editProfileModal')">✕</button>
+    <div class="mhdr"><h2>Modifier mon profil</h2></div>
+    <div class="mbody">
+      <div class="frow">
+        <div class="fg"><label class="fl">Prénom</label><input class="fi" value="Moussa"></div>
+        <div class="fg"><label class="fl">Nom</label><input class="fi" value="Koné"></div>
+      </div>
+      <div class="fg"><label class="fl">Titre professionnel</label><input class="fi" value="Développeur Web"></div>
+      <div class="fg"><label class="fl">Ville</label><input class="fi" value="Dakar, Sénégal"></div>
+      <div class="fg"><label class="fl">Bio</label><textarea class="fta" style="min-height:80px;">Développeur passionné par les solutions web africaines...</textarea></div>
+      <div class="fg"><label class="fl">Compétences (séparées par virgule)</label><input class="fi" value="JavaScript, React, Node.js, PostgreSQL, Git"></div>
+    </div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" onclick="closeModal('editProfileModal')">Annuler</button>
+      <button class="btn btn-indigo" onclick="closeModal('editProfileModal');showToast('✅ Profil mis à jour !')">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ───
+const JOBS = [
+  {id:1,title:'Développeur React / Node.js',company:'TechSénégal',city:'Dakar',country:'Sénégal',sector:'Tech & Digital',type:'CDI',salary:'350 000 FCFA',featured:true,date:'Il y a 2j',logo:'TS',lc:'#EEF0FC',lt:'#3D52D5'},
+  {id:2,title:'Responsable commercial terrain',company:'Orange Money',city:'Abidjan',country:'Côte d\'Ivoire',sector:'Commerce',type:'CDI',salary:'280 000 FCFA',featured:false,date:'Il y a 3j',logo:'OM',lc:'#FEF4E3',lt:'#7A4F00'},
+  {id:3,title:'Enseignant(e) de mathématiques',company:'École Excellence',city:'Lomé',country:'Togo',sector:'Éducation',type:'CDD',salary:'120 000 FCFA',featured:false,date:'Il y a 1j',logo:'EE',lc:'#FDEEF2',lt:'#A0365A'},
+  {id:4,title:'Designer UX/UI Senior',company:'Agence Créa+',city:'Dakar',country:'Sénégal',sector:'Tech & Digital',type:'Freelance',salary:'À négocier',featured:true,date:'Aujourd\'hui',logo:'AC',lc:'#E0F5F2',lt:'#0E9F8A'},
+  {id:5,title:'Comptable junior',company:'Groupe Bolloré Africa',city:'Cotonou',country:'Bénin',sector:'Finance',type:'Stage',salary:'80 000 FCFA',featured:false,date:'Il y a 5j',logo:'GB',lc:'#EEF0FC',lt:'#3D52D5'},
+  {id:6,title:'Ingénieur BTP / Chef de chantier',company:'BuildCo Afrique',city:'Bamako',country:'Mali',sector:'BTP & Artisanat',type:'CDI',salary:'420 000 FCFA',featured:false,date:'Il y a 4j',logo:'BC',lc:'#FEF4E3',lt:'#7A4F00'},
+  {id:7,title:'Community Manager',company:'StartupCI',city:'Abidjan',country:'Côte d\'Ivoire',sector:'Tech & Digital',type:'CDD',salary:'150 000 FCFA',featured:false,date:'Il y a 6j',logo:'SC',lc:'#FDEEF2',lt:'#A0365A'},
+  {id:8,title:'Médecin généraliste',company:'Clinique du Plateau',city:'Abidjan',country:'Côte d\'Ivoire',sector:'Santé',type:'CDI',salary:'600 000 FCFA',featured:true,date:'Il y a 2j',logo:'CP',lc:'#E0F5F2',lt:'#0E9F8A'},
+];
+const SERVICES = [
+  {name:'Mamadou D.',role:'Plombier',city:'Dakar',price:'5 000 FCFA',rating:4.8,cat:'Artisanat',icon:'🔧',avail:true,lc:'#EEF0FC',lt:'#3D52D5'},
+  {name:'Fatou S.',role:'Couturière',city:'Abidjan',price:'3 000 FCFA',rating:4.9,cat:'Beauté',icon:'🪡',avail:true,lc:'#E0F5F2',lt:'#0E9F8A'},
+  {name:'Kofi A.',role:'Électricien',city:'Lomé',price:'7 000 FCFA',rating:4.7,cat:'Artisanat',icon:'⚡',avail:false,lc:'#FEF4E3',lt:'#7A4F00'},
+  {name:'Aïcha B.',role:'Femme de ménage',city:'Dakar',price:'2 500 FCFA',rating:4.6,cat:'Domestique',icon:'🏠',avail:true,lc:'#FDEEF2',lt:'#A0365A'},
+  {name:'Ibrahim T.',role:'Livreur moto',city:'Abidjan',price:'1 500 FCFA',rating:4.5,cat:'Transport',icon:'🏍',avail:true,lc:'#EEF0FC',lt:'#3D52D5'},
+  {name:'Marie N.',role:'Prof de maths',city:'Cotonou',price:'10 000 FCFA',rating:5.0,cat:'Cours',icon:'📐',avail:true,lc:'#E0F5F2',lt:'#0E9F8A'},
+];
+
+let currentUser = null;
+let activeFilter = 'tous';
+let selectedAcct = 'candidate';
+let selectedBizType = 'employer';
+let extraJobs = [];
+
+// ─── JOB CARD ───
+function jobCard(j, loginRequired) {
+  const applyAction = loginRequired
+    ? `onclick="openModal('mustLoginModal')"`
+    : `onclick="event.stopPropagation();openApply(${j.id})"`;
+  return `<div class="jc ${j.featured?'jc-feat':''}" onclick="${loginRequired?`openModal('mustLoginModal')`:`openApply(${j.id})`}">
+    <div class="jc-top">
+      <div class="jc-logo" style="background:${j.lc};color:${j.lt};">${j.logo}</div>
+      <div class="jc-meta"><div class="jc-title">${j.title}</div><div class="jc-co">${j.company}</div></div>
+    </div>
+    <div class="jc-tags">
+      <span class="tag t-blue">${j.type}</span>
+      <span class="tag t-teal">${j.sector}</span>
+      <span class="tag t-gray">📍 ${j.city}, ${j.country}</span>
+    </div>
+    <div class="jc-foot">
+      <div><div class="jc-sal">${j.salary}</div><div class="jc-date">${j.date}</div></div>
+      <button class="btn-apply" ${applyAction}>Postuler</button>
+    </div>
+  </div>`;
+}
+
+function serviceCard(s) {
+  return `<div class="jc">
+    <div class="jc-top">
+      <div class="jc-logo" style="background:${s.lc};color:${s.lt};font-size:1.3rem;">${s.icon}</div>
+      <div class="jc-meta"><div class="jc-title">${s.name}</div><div class="jc-co">${s.role} · ${s.city}</div></div>
+    </div>
+    <div class="jc-tags">
+      <span class="tag t-blue">${s.cat}</span>
+      <span class="tag ${s.avail?'t-teal':'t-amber'}">${s.avail?'● Disponible':'○ Demain'}</span>
+    </div>
+    <div class="jc-foot">
+      <div><div class="jc-sal">${s.price}/interv.</div><div class="jc-date">⭐ ${s.rating}</div></div>
+      <button class="btn-apply" onclick="currentUser?showToast('Contact envoyé !'):openModal('mustLoginModal')">Contacter</button>
+    </div>
+  </div>`;
+}
+
+function renderGrid(elId, jobs, loginRequired=false) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  if (!jobs.length) { el.innerHTML='<div class="empty"><div class="ei">🔍</div><p>Aucune offre trouvée.</p></div>'; return; }
+  el.innerHTML = jobs.map(j => jobCard(j, loginRequired)).join('');
+}
+
+function filterJobs() {
+  const kw = (document.getElementById('sk')||{value:''}).value.toLowerCase();
+  const ct = (document.getElementById('sc')||{value:''}).value.toLowerCase();
+  const sec = (document.getElementById('ss')||{value:''}).value;
+  const all = [...extraJobs, ...JOBS];
+  const res = all.filter(j =>
+    (!kw || j.title.toLowerCase().includes(kw) || j.company.toLowerCase().includes(kw)) &&
+    (!ct || j.city.toLowerCase().includes(ct) || j.country.toLowerCase().includes(ct)) &&
+    (!sec || j.sector === sec) &&
+    (activeFilter === 'tous' || j.type === activeFilter)
+  );
+  renderGrid('jobsGrid', res, !currentUser);
+  const rc = document.getElementById('rc');
+  if (rc) rc.textContent = res.length + ' offre' + (res.length!==1?'s':'');
+}
+
+function setF(type, btn) {
+  activeFilter = type;
+  document.querySelectorAll('#screen-landing .filters .fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filterJobs();
+}
+
+function setDashF(type, btn) {
+  activeFilter = type;
+  document.querySelectorAll('#pJobs .filters .fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const all = [...extraJobs, ...JOBS];
+  const res = type==='tous' ? all : all.filter(j=>j.type===type);
+  renderGrid('dashJobsGrid', res, false);
+}
+
+function qs(term) {
+  const sk = document.getElementById('sk');
+  if (sk) { sk.value = term; filterJobs(); }
+}
+
+function gotoServices() {
+  if (currentUser) { showPanel('pServices'); }
+}
+
+// ─── RENDER SERVICES ───
+function renderSvcCards() {
+  const cats = [
+    {icon:'🔧',name:'Artisanat',count:48,price:'dès 3 000 FCFA'},
+    {icon:'🏠',name:'Domestique',count:72,price:'dès 1 500 FCFA'},
+    {icon:'💇',name:'Beauté',count:35,price:'dès 2 000 FCFA'},
+    {icon:'🚗',name:'Transport',count:91,price:'dès 1 000 FCFA'},
+    {icon:'📚',name:'Cours',count:29,price:'dès 5 000 FCFA'},
+    {icon:'📸',name:'Photo/Vidéo',count:18,price:'dès 15 000 FCFA'},
+  ];
+  const el = document.getElementById('svcCards');
+  if (el) el.innerHTML = cats.map(c=>`<div class="svc-card" onclick="openModal('mustLoginModal')">
+    <div class="svc-icon">${c.icon}</div>
+    <div class="svc-name">${c.name}</div>
+    <div class="svc-cnt">${c.count} prestataires</div>
+    <div class="svc-price">${c.price}</div>
+  </div>`).join('');
+}
+
+function renderEmpOffers(elId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const offers = [...extraJobs.filter(j=>j.isEmp), {id:'demo1',title:'Développeur React / Node.js',sector:'Tech & Digital',type:'CDI',city:'Dakar'}];
+  el.innerHTML = offers.map(o=>`<div class="emp-offer-card">
+    <div class="eoc-hdr">
+      <div>
+        <div class="eoc-title">${o.title}</div>
+        <div class="text-sm">${o.sector||'Tech & Digital'} · ${o.type||'CDI'} · ${o.city||'Dakar'}</div>
+      </div>
+      <div class="eoc-stats">
+        <div class="eoc-stat"><div class="n">12</div><div class="l">Candidatures</div></div>
+        <div class="eoc-stat"><div class="n">340</div><div class="l">Vues</div></div>
+        <div class="eoc-stat"><div class="n">8j</div><div class="l">Restants</div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:.5rem;">
+      <button class="btn btn-ghost btn-sm" onclick="showEmpPanel('eCandidates')">Voir candidatures</button>
+      <button class="btn btn-ghost btn-sm">Modifier</button>
+      <button class="btn btn-ghost btn-sm" style="color:var(--rose);">Archiver</button>
+    </div>
+  </div>`).join('');
+}
+
+function renderApplicants() {
+  const el = document.getElementById('applicantsList');
+  if (!el) return;
+  const applicants = [
+    {name:'Moussa Koné',init:'MK',lc:'#EEF0FC',lt:'#3D52D5',title:'Développeur React · 3 ans d\'exp.',city:'Dakar',letter:'Passionné par le développement web, je pense avoir le profil idéal pour ce poste...',resume:true,status:'En cours'},
+    {name:'Awa Diallo',init:'AD',lc:'#E0F5F2',lt:'#0E9F8A',title:'Développeur Full-Stack · 2 ans d\'exp.',city:'Abidjan',letter:'Forte expérience React et Node.js dans des startups africaines...',resume:true,status:'Accepté'},
+    {name:'Kofi Mensah',init:'KM',lc:'#FDEEF2',lt:'#A0365A',title:'Ingénieur logiciel · 5 ans d\'exp.',city:'Lomé',letter:'Mon expérience dans des projets internationaux me permettrait de...',resume:false,status:'En attente'},
+  ];
+  el.innerHTML = applicants.map(a=>`<div class="appli-card">
+    <div class="ac-av" style="background:${a.lc};color:${a.lt};">${a.init}</div>
+    <div class="ac-info">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="ac-name">${a.name}</div>
+        <span class="status ${a.status==='Accepté'?'st-accept':a.status==='En cours'?'st-review':'st-pending'}">${a.status}</span>
+      </div>
+      <div class="ac-meta">${a.title} · ${a.city}</div>
+      <div class="ac-excerpt">"${a.letter}"</div>
+      <div class="ac-btns">
+        ${a.resume?'<span class="resume-tag">📄 CV joint</span>':''}
+        <button class="btn btn-indigo btn-sm" onclick="showEmpPanel('eMessages')">💬 Discuter</button>
+        ${a.status==='En attente'?'<button class="btn btn-teal btn-sm">✓ Accepter</button>':''}
+        <button class="btn btn-ghost btn-sm">Voir profil complet</button>
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+// ─── NAVIGATION ───
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function showPanel(id) {
+  document.querySelectorAll('#screen-cand .dpanel').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('#screen-cand .sb-nav a').forEach(a=>a.classList.remove('on'));
+  if (id==='pJobs') renderGrid('dashJobsGrid', JOBS, false);
+  if (id==='pServices') { document.getElementById('servicesGridDash').innerHTML = SERVICES.map(s=>serviceCard(s)).join(''); }
+}
+
+function showEmpPanel(id) {
+  document.querySelectorAll('#screen-emp .dpanel').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('#screen-emp .sb-nav a').forEach(a=>a.classList.remove('on'));
+  if (id==='eOffers') renderEmpOffers('empOffersAll');
+  if (id==='eCandidates') renderApplicants();
+}
+
+// ─── MODALS ───
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');}));
+
+// ─── AUTH ───
+function setAuthTab(type, tab) {
+  document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('on'));
+  tab.classList.add('on');
+  document.getElementById('loginCandForm').style.display = type==='candidate'?'block':'none';
+  document.getElementById('loginEmpForm').style.display = type==='employer'?'block':'none';
+}
+
+function doLogin(type) {
+  closeModal('loginModal');
+  if (type==='candidate') {
+    currentUser = {type:'candidate',name:'Moussa Koné',initials:'MK'};
+    setupCandidateDash();
+    showScreen('cand');
+    showToast('Bienvenue Moussa ! 👋');
+  } else {
+    currentUser = {type:'employer',name:'TechSénégal',initials:'TS'};
+    setupEmployerDash();
+    showScreen('emp');
+    showToast('Bienvenue dans votre espace partenaire ! 👋');
+  }
+}
+
+function logout() {
+  currentUser = null;
+  showScreen('landing');
+  filterJobs();
+  showToast('Déconnexion réussie.');
+}
+
+function setupCandidateDash() {
+  document.getElementById('candName').textContent = currentUser.name.split(' ')[0];
+  document.getElementById('candNameSb').textContent = currentUser.name;
+  document.getElementById('candAv').textContent = currentUser.initials;
+  document.getElementById('profAv').textContent = currentUser.initials;
+  document.getElementById('profName').textContent = currentUser.name;
+  renderGrid('recommJobs', JOBS.slice(0,4), false);
+  renderGrid('dashJobsGrid', JOBS, false);
+}
+
+function setupEmployerDash() {
+  document.getElementById('empName').textContent = currentUser.name;
+  document.getElementById('empNameSb').textContent = currentUser.name;
+  document.getElementById('empAv').textContent = currentUser.initials;
+  renderEmpOffers('empOffersMini');
+}
+
+// ─── REGISTER FLOW ───
+function selectAcct(type) {
+  selectedAcct = type;
+  document.getElementById('acctCand').classList.toggle('sel', type==='candidate');
+  document.getElementById('acctBiz').classList.toggle('sel', type==='business');
+  document.getElementById('bizExtra').style.display = type==='business'?'block':'none';
+}
+
+function selectBizType(type) {
+  selectedBizType = type;
+  document.getElementById('bizTypeEmployer').classList.toggle('sel', type==='employer');
+  document.getElementById('bizTypeService').classList.toggle('sel', type==='service');
+}
+
+function goRegStep2() {
+  document.getElementById('regStep1').style.display='none';
+  document.getElementById('regStep2').style.display='block';
+  if (selectedAcct==='business') {
+    document.getElementById('regCompanyFg').style.display='block';
+    document.getElementById('regEmailLabel').innerHTML='Email professionnel <span class="req">*</span>';
+  }
+}
+function backRegStep1(){document.getElementById('regStep2').style.display='none';document.getElementById('regStep1').style.display='block';}
+function goRegStep3() {
+  const fn=document.getElementById('regFname').value.trim();
+  const ln=document.getElementById('regLname').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  if(!fn||!ln||!email){showToast('Veuillez remplir tous les champs obligatoires.');return;}
+  if(selectedAcct==='candidate'){completeFreeCandReg();return;}
+  document.getElementById('regStep2').style.display='none';
+  document.getElementById('regStep3').style.display='block';
+  renderPricing();
+}
+function backRegStep2(){document.getElementById('regStep3').style.display='none';document.getElementById('regStep2').style.display='block';}
+function goRegStep4(){document.getElementById('regStep3').style.display='none';document.getElementById('regStep4').style.display='block';}
+function backRegStep3(){document.getElementById('regStep4').style.display='none';document.getElementById('regStep3').style.display='block';}
+
+function renderPricing() {
+  const el = document.getElementById('pricingStep');
+  if (selectedBizType==='service') {
+    el.innerHTML = `<div class="price-card sel" style="max-width:300px;margin:0 auto;">
+      <div class="pc-name">Artisan / Commerce</div>
+      <div class="pc-price">1$<span>/mois</span></div>
+      <ul class="pc-features"><li>Page prestataire</li><li>Services à prix fixe</li><li>Chat avec clients</li><li>Badge vérifié</li></ul>
+    </div>`;
+  } else {
+    el.innerHTML = `<div class="pricing-grid">
+      <div class="price-card sel" id="rpc1" onclick="selRPlan(this,'rpc1')">
+        <div class="pc-name">Post unique</div>
+        <div class="pc-price">3$<span>/offre</span></div>
+        <ul class="pc-features"><li>1 offre publiée</li><li>30 jours visibilité</li><li>Accès candidatures</li></ul>
+      </div>
+      <div class="price-card" id="rpc2" onclick="selRPlan(this,'rpc2')">
+        <div class="pc-badge">⭐ Populaire</div>
+        <div class="pc-name">Business</div>
+        <div class="pc-price">5$<span>/mois</span></div>
+        <ul class="pc-features"><li>Offres illimitées</li><li>Dashboard complet</li><li>Chat candidats</li><li>CV complets</li></ul>
+      </div>
+    </div>`;
+  }
+}
+
+function selRPlan(card, id) {
+  document.querySelectorAll('#pricingStep .price-card').forEach(c=>c.classList.remove('sel'));
+  card.classList.add('sel');
+}
+
+function completeFreeCandReg() {
+  closeModal('registerModal');
+  currentUser = {type:'candidate',name:document.getElementById('regFname').value+' '+document.getElementById('regLname').value,initials:(document.getElementById('regFname').value[0]||'?')+(document.getElementById('regLname').value[0]||'?')};
+  setupCandidateDash();
+  showScreen('cand');
+  showToast('Compte créé ! Bienvenue sur TalenAfrik 🎉');
+}
+
+function completeReg() {
+  closeModal('registerModal');
+  currentUser = {type:'employer',name:document.getElementById('regCompany').value||'Mon Entreprise',initials:'ME'};
+  setupEmployerDash();
+  showScreen('emp');
+  showToast('Compte partenaire activé ! Bienvenue 🎉');
+}
+
+// ─── APPLY ───
+function openApply(id) {
+  if (!currentUser) { openModal('mustLoginModal'); return; }
+  const j = JOBS.find(x=>x.id===id);
+  if (j) document.getElementById('applyJobTitle').textContent = j.title + ' — ' + j.company;
+  openModal('applyModal');
+}
+
+function submitApply() {
+  const letter = document.getElementById('applyLetter').value.trim();
+  if (!letter) { showToast('Veuillez rédiger une lettre de motivation.'); return; }
+  closeModal('applyModal');
+  showToast('✅ Candidature envoyée ! L\'employeur vous répondra sous 48h.');
+  document.getElementById('applyLetter').value = '';
+  showPanel('pApplications');
+}
+
+// ─── CHAT ───
+function openChat(name, init, color, bg) {
+  document.getElementById('cwAv').textContent = init;
+  document.getElementById('cwAv').style.background = bg;
+  document.getElementById('cwAv').style.color = color;
+  document.getElementById('cwName').textContent = name + ' — RH';
+  document.querySelectorAll('.chat-list .chat-item').forEach(i=>i.classList.remove('on'));
+  event.currentTarget.classList.add('on');
+  document.getElementById('unreadBadge').style.display='none';
+}
+
+function openEmpChat(name, init, color, bg) {
+  document.getElementById('empCwAv').textContent = init;
+  document.getElementById('empCwAv').style.background = bg;
+  document.getElementById('empCwAv').style.color = color;
+  document.getElementById('empCwName').textContent = name;
+  document.querySelectorAll('#eMessages .chat-list .chat-item').forEach(i=>i.classList.remove('on'));
+  event.currentTarget.classList.add('on');
+}
+
+function sendMsg() {
+  const inp = document.getElementById('chatIn');
+  const text = inp.value.trim();
+  if (!text) return;
+  appendMsg('chatMsgs', text, true);
+  inp.value = '';
+}
+
+function sendEmpMsg() {
+  const inp = document.getElementById('empChatIn');
+  const text = inp.value.trim();
+  if (!text) return;
+  appendMsg('empChatMsgs', text, true);
+  inp.value = '';
+}
+
+function sendQR(el) { document.getElementById('chatIn').value = el.textContent; sendMsg(); }
+function sendEmpQR(el) { document.getElementById('empChatIn').value = el.textContent; sendEmpMsg(); }
+
+function appendMsg(containerId, text, isOut) {
+  const container = document.getElementById(containerId);
+  const now = new Date();
+  const time = now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+  const div = document.createElement('div');
+  div.className = 'msg ' + (isOut ? 'msg-out' : 'msg-in');
+  div.innerHTML = text + '<div class="msg-time">' + time + '</div>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+// ─── EMPLOYER PUBLISH ───
+function publishEmpJob() {
+  const title = document.getElementById('pjTitle').value.trim();
+  const sector = document.getElementById('pjSector').value;
+  const city = document.getElementById('pjCity').value.trim();
+  if (!title || !sector || !city) { showToast('Remplissez tous les champs obligatoires.'); return; }
+  const type = document.getElementById('pjType').value;
+  const salary = document.getElementById('pjSalary').value.trim() || 'À négocier';
+  const logos = (currentUser?.name||'PA').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  extraJobs.unshift({id:Date.now(),title,company:currentUser?.name||'Entreprise',city,country:'Afrique',sector,type,salary,featured:false,date:"À l'instant",logo:logos,lc:'#EEF0FC',lt:'#3D52D5',isEmp:true});
+  document.getElementById('cntOffers').textContent = JOBS.length + extraJobs.length;
+  closeModal('postJobModal');
+  showToast('✅ Offre publiée avec succès !');
+  ['pjTitle','pjCity','pjSalary','pjDesc','pjProfile'].forEach(id=>document.getElementById(id).value='');
+  renderEmpOffers('empOffersMini');
+  renderEmpOffers('empOffersAll');
+}
+
+// ─── MISC ───
+function selPay(card) { document.querySelectorAll('.pay-card').forEach(c=>c.classList.remove('sel')); card.classList.add('sel'); }
+function selPlan(card, id) { document.querySelectorAll('.pricing-grid .price-card').forEach(c=>c.classList.remove('sel')); card.classList.add('sel'); }
+function handleResumeUpload() {
+  document.getElementById('resumeZone').innerHTML = '<div class="icon">✅</div><p><strong>CV_Moussa_Kone.pdf</strong> — ajouté avec succès</p>';
+  showToast('CV enregistré ! Il sera joint à vos prochaines candidatures.');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 4000);
+}
+
+// ─── INIT ───
+filterJobs();
+renderSvcCards();
+</script>
+</body>
+</html>
